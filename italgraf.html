@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestione della Crisi d'Impresa: Caso Italgraf S.r.l. | Marco Aceti</title>
+  <meta name="description" content="Analisi economico-finanziaria, verifica degli adeguati assetti ex art. 2086 c.c., Z'-Score di Altman, Test Pratico CCII e piano di Concordato Semplificato Liquidatorio (art. 25-sexies CCII) per Italgraf S.r.l.">
+
+  <!-- Open Graph / LinkedIn Preview Metadata -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Gestione della Crisi d'Impresa: Caso Italgraf S.r.l. (Art. 25-sexies CCII)">
+  <meta property="og:description" content="Diagnosi Z'-Score Altman (-1,20), Test Pratico CCII (16,03 anni), analisi adeguati assetti ex art. 2086 c.c., piano di tesoreria e stress test comparativi.">
+  <meta property="og:image" content="https://marcoaceti.github.io/portfolio/og-italgraf.png">
+  <meta property="og:url" content="https://marcoaceti.github.io/portfolio/italgraf.html">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --primary: #0f2942;
+      --secondary: #1e4e79;
+      --accent: #b83a2d;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: #ffffff;
+      padding: 3.2rem 1.5rem 2.8rem;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      margin-bottom: 1.25rem;
+    }
+
+    .top-nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .top-nav a:hover { color: #ffffff; }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+    }
+
+    header p.subtitle {
+      color: #cbd5e1;
+      max-width: 800px;
+      font-size: 1.02rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-top: 1rem;
+    }
+
+    nav.toc {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav.toc .container {
+      display: flex;
+      gap: 1.5rem;
+      padding: 0.85rem 1.5rem;
+      overflow-x: auto;
+    }
+
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    nav.toc a:hover { color: var(--accent); }
+
+    main { padding: 2.5rem 1.5rem 4rem; }
+
+    section { margin-bottom: 3rem; }
+
+    h2.section-title {
+      font-size: 1.45rem;
+      color: var(--primary);
+      border-left: 4px solid var(--accent);
+      padding-left: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.2rem;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+    }
+
+    .chart-box {
+      position: relative;
+      height: 300px;
+      width: 100%;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      margin-top: 0.75rem;
+    }
+
+    th, td {
+      padding: 0.7rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    tr.highlight { background-color: #f8fafc; font-weight: 600; }
+
+    ul.clean-list {
+      padding-left: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    ul.clean-list li { margin-bottom: 0.45rem; }
+
+    .callout {
+      background: #eff6ff;
+      border-left: 4px solid var(--secondary);
+      padding: 1.1rem 1.3rem;
+      border-radius: 0 6px 6px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    footer {
+      background: var(--primary);
+      color: #cbd5e1;
+      padding: 2rem 1.5rem;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="top-nav"><a href="index.html">&larr; Torna all'indice del Portfolio</a></div>
+    <div class="badge">Università degli Studi di Bergamo &bull; Gestione del Rischio e della Crisi d'Impresa</div>
+    <h1>Gestione della Crisi e Ristrutturazione: Caso Italgraf S.r.l.</h1>
+    <p class="subtitle">Diagnosi economico-finanziaria, verifica degli adeguati assetti ex art. 2086 c.c., applicazione dello Z'-Score di Altman e del Test Pratico CCII, e strutturazione del piano di Concordato Semplificato Liquidatorio (art. 25-sexies CCII).</p>
+    <div class="meta-bar">
+      <span><strong>Autore:</strong> Marco Aceti</span>
+      <span><strong>Team di progetto (Hedge Team):</strong> M. Aceti, D. Agostinelli, L. Baioni, F. Mapelli, M. Mastrangelo, A. Paganoni</span>
+      <span><strong>Strumenti:</strong> Z'-Score Altman, Test Pratico CCII, Art. 2086 c.c., Concordato Semplificato</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="container">
+    <a href="#diagnosi">1. Diagnosi e Indicatori (2022&ndash;2024)</a>
+    <a href="#assetti">2. Adeguati Assetti (Art. 2086 c.c.)</a>
+    <a href="#piano">3. Concordato Semplificato &amp; Tesoreria</a>
+    <a href="#stresstest">4. Stress Test e Scenari Alternativi</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- SEZIONE 1: DIAGNOSI E INDICATORI -->
+  <section id="diagnosi">
+    <h2 class="section-title">1. Diagnosi Economico-Finanziaria e Segnali di Allerta (2022&ndash;2024)</h2>
+    <p style="margin-bottom: 1.25rem;">Costituita nel 1984 a Mozzate (CO) nel comparto cartotecnico (ATECO C 172309, 17 dipendenti), Italgraf S.r.l. ha subito l'impatto congiunto della contrazione strutturale della stampa tradizionale, della concorrenza asiatica low-cost, dello shock energetico e del rialzo dei tassi BCE. Tra il 2022 e il 2024 i ricavi si sono ridotti del <strong>90,4%</strong>, portando il patrimonio netto in area negativa (-&euro; 345.267 nel 2024).</p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Contrazione Fatturato</div>
+        <div class="kpi-value">-90,4%</div>
+        <div class="kpi-sub">Da &euro; 7,50M (2022) a &euro; 0,72M (2024)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Z'-Score di Altman (2024)</div>
+        <div class="kpi-value">-1,20</div>
+        <div class="kpi-sub">Distress Zone (&lt; 1,23) &bull; 2022: 1,53</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Test Pratico CCII (A / B)</div>
+        <div class="kpi-value">16,03 anni</div>
+        <div class="kpi-sub">Soglia critica: 5&ndash;6 anni &bull; DSCR 2022: 0,10</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Patrimonio Netto 2024</div>
+        <div class="kpi-value">-&euro; 345,3k</div>
+        <div class="kpi-sub">Eroso da +&euro; 1,50M nel 2022</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 1.5rem;">
+      <h3>Traiettoria dei Ricavi (&euro; Milioni) e Deterioramento dello Z'-Score di Altman</h3>
+      <div class="chart-box">
+        <canvas id="italgrafCrisisChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Evoluzione degli Indicatori Economici, Patrimoniali e Finanziari</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Indicatore Chiave</th>
+              <th>Benchmark / Soglia</th>
+              <th class="num">2022</th>
+              <th class="num">2023</th>
+              <th class="num">2024</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Ricavi delle vendite</strong></td><td>Stabilità / Crescita</td><td class="num">&euro; 7.500.000</td><td class="num">&euro; 4.200.000</td><td class="num">&euro; 719.775</td></tr>
+            <tr><td><strong>ROI (Redditività operativa)</strong></td><td>&gt; Costo del debito</td><td class="num">3,18%</td><td class="num">-35,45%</td><td class="num">-8,02%</td></tr>
+            <tr><td><strong>ROS (Redditività sulle vendite)</strong></td><td>&gt; 8&ndash;10%</td><td class="num">2,58%</td><td class="num">-33,11%</td><td class="num">-32,50%</td></tr>
+            <tr><td><strong>MOL / Ricavi (EBITDA Margin)</strong></td><td>&gt; 10&ndash;15%</td><td class="num">2,58%</td><td class="num">-8,65%</td><td class="num">-14,87%</td></tr>
+            <tr><td><strong>Indice di disponibilità (Current Ratio)</strong></td><td>&gt; 1,0 (ottimale 1,5&ndash;2,0)</td><td class="num">0,82</td><td class="num">0,45</td><td class="num">0,38</td></tr>
+            <tr><td><strong>Autonomia finanziaria (PN / Attivo)</strong></td><td>&gt; 25&ndash;30%</td><td class="num">24,70%</td><td class="num">-2,32%</td><td class="num">-11,84%</td></tr>
+            <tr class="highlight"><td><strong>Patrimonio Netto</strong></td><td>Positivo e congruo</td><td class="num">+&euro; 1.500.000</td><td class="num">-&euro; 91.000</td><td class="num">-&euro; 345.267</td></tr>
+            <tr class="highlight"><td><strong>Z'-Score di Altman (PMI industriali)</strong></td><td>Safe &gt; 2,90 | Distress &lt; 1,23</td><td class="num">1,53 (Grey)</td><td class="num">-0,21 (Distress)</td><td class="num">-1,20 (Distress)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 2: ADEGUATI ASSETTI -->
+  <section id="assetti">
+    <h2 class="section-title">2. Verifica degli Adeguati Assetti (Art. 2086 c.c. e Art. 3 CCII)</h2>
+    <p style="margin-bottom: 1.25rem;">L'analisi ha evidenziato come l'irreversibilità della crisi sia stata amplificata dalla carenza di adeguati assetti organizzativi, amministrativi e contabili, che ha ritardato l'emersione tempestiva dello squilibrio:</p>
+
+    <div class="three-col">
+      <div class="card">
+        <h3>Assetti Organizzativi</h3>
+        <ul class="clean-list" style="font-size: 0.9rem;">
+          <li><strong>Governance accentrata:</strong> CdA composto esclusivamente da membri della famiglia Caldirola, con compensi pari a &euro; 135.723 (1,81% dei ricavi 2022).</li>
+          <li><strong>Assenza di controlli:</strong> mancanza di collegio sindacale, revisore legale e funzioni di risk management.</li>
+          <li><strong>Struttura informale:</strong> assenza di organigrammi, deleghe formalizzate e piani di continuità operativa.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Assetti Amministrativi</h3>
+        <ul class="clean-list" style="font-size: 0.9rem;">
+          <li><strong>Assenza di pianificazione:</strong> nessun budget annuale, budget di tesoreria o analisi di break-even.</li>
+          <li><strong>DSCR critico:</strong> stimato al 31/12/2022 pari a <strong>0,10</strong> (&lt; 1,0), confermando l'incapacità di servire il debito con i flussi operativi.</li>
+          <li><strong>Squilibrio circolante:</strong> CCN negativo (-&euro; 577.621) e cassa minima (&euro; 12.031) a fronte di &euro; 3,10M di debiti bancari.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Assetti Contabili</h3>
+        <ul class="clean-list" style="font-size: 0.9rem;">
+          <li><strong>Deroga COVID (art. 60 D.L. 104/2020):</strong> sospensione degli ammortamenti con utile apparente 2022 di +&euro; 69.148 a fronte di una perdita reale stimata di -&euro; 365.000.</li>
+          <li><strong>Attivo sopravvalutato:</strong> capitalizzazione di costi di sviluppo per &euro; 620.713, svalutati nel 2023 per &euro; 555.591.</li>
+          <li><strong>Riserva di rivalutazione:</strong> pari a &euro; 1.298.776 (86,6% del PN 2022), priva di liquidità sottostante.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 3: CONCORDATO SEMPLIFICATO E TESORERIA -->
+  <section id="piano">
+    <h2 class="section-title">3. Dal Fallimento della CNC al Concordato Semplificato Liquidatorio</h2>
+    <p style="margin-bottom: 1.25rem;">A seguito dell'esito negativo della Composizione Negoziata della Crisi (gennaio&ndash;giugno 2023) per il rifiuto della moratoria bancaria e dello stralcio da parte dei chirografari, la società ha optato per il <strong>Concordato Semplificato per la liquidazione del patrimonio (ex art. 25-sexies CCII)</strong>. La procedura prevede la cessazione dell'attività produttiva nel secondo semestre 2023 e la liquidazione ordinata degli asset, evitando gli sconti d'asta della liquidazione giudiziale e tutelando integralmente i 17 dipendenti (CIGS, NASpI e pagamento integrale del TFR pari a &euro; 280.815 tramite Fondo di Garanzia INPS).</p>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Svalutazione Attivo e Riparto per Classi (Art. 85 CCII)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Categoria / Classe Creditori</th>
+              <th>Grado / Trattamento</th>
+              <th class="num">Importo (&euro;)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Massa Mobiliare Realizzata</strong></td><td>Crediti, scorte, impianti (-55,5% tot.)</td><td class="num">1.978.446</td></tr>
+            <tr><td><strong>Massa Immobiliare Realizzata</strong></td><td>Terreni e fabbricati (-40%)</td><td class="num">888.483</td></tr>
+            <tr class="highlight"><td><strong>Totale Attivo Distribuibile</strong></td><td>100% allocato ai creditori</td><td class="num">2.866.929</td></tr>
+            <tr><td>Spese di procedura e advisor</td><td>Prededucibili (100% soddisfatti)</td><td class="num">182.000</td></tr>
+            <tr><td>Dipendenti (retribuzioni e TFR)</td><td>Privilegiati art. 2751-bis (100%)</td><td class="num">603.711</td></tr>
+            <tr><td>Erario, MCC, INPS e INAIL</td><td>Privilegiati (100% soddisfatti)</td><td class="num">490.380</td></tr>
+            <tr><td>Banche (Classe 1)</td><td>Chirografari (stralcio 50%)</td><td class="num">1.042.903</td></tr>
+            <tr><td>Fornitori e Altri (Classi 2 e 3)</td><td>Chirografari (stralcio ~64&ndash;66%)</td><td class="num">547.936</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Piano di Tesoreria Concordatario (2023 H2 &ndash; 2026)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Flussi di Cassa (&euro;)</th>
+              <th class="num">2023 H2</th>
+              <th class="num">2024</th>
+              <th class="num">2025</th>
+              <th class="num">2026</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Saldo Iniziale</strong></td><td class="num">115.912</td><td class="num">423.524</td><td class="num">529.769</td><td class="num">168.969</td></tr>
+            <tr><td>Incasso crediti e diversi</td><td class="num">642.508</td><td class="num">912.006</td><td class="num">170.119</td><td class="num">0</td></tr>
+            <tr><td>Dismissione immobilizzazioni</td><td class="num">0</td><td class="num">34.959</td><td class="num">104.888</td><td class="num">888.483</td></tr>
+            <tr class="highlight"><td><strong>Totale Entrate</strong></td><td class="num">642.508</td><td class="num">946.965</td><td class="num">275.007</td><td class="num">888.483</td></tr>
+            <tr><td>Prededuzione e dipendenti</td><td class="num">-334.896</td><td class="num">-350.340</td><td class="num">-41.999</td><td class="num">-58.475</td></tr>
+            <tr><td>Privilegiati (Erario, MCC, Enti)</td><td class="num">0</td><td class="num">-490.380</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td>Chirografari (Banche e Fornitori)</td><td class="num">0</td><td class="num">0</td><td class="num">-593.807</td><td class="num">-997.031</td></tr>
+            <tr class="highlight"><td><strong>Saldo Finale di Cassa</strong></td><td class="num">423.524</td><td class="num">529.769</td><td class="num">168.969</td><td class="num">1.946</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 4: STRESS TEST E SCENARI ALTERNATIVI -->
+  <section id="stresstest">
+    <h2 class="section-title">4. Stress Test e Confronto tra Scenari Procedurali</h2>
+    <p style="margin-bottom: 1.25rem;">Per verificare il requisito di legge dell'assenza di pregiudizio rispetto alla liquidazione giudiziale (art. 25-sexies, comma 5, CCII), il piano è stato sottoposto a uno <strong>stress test severo</strong> (-30% ulteriore sul realizzo immobiliare e -13% sui crediti commerciali) e confrontato con l'attivazione tardiva di un concordato liquidatorio ordinario e con la liquidazione giudiziale.</p>
+
+    <div class="card" style="margin-bottom: 1.5rem;">
+      <h3>Confronto tra Scenari: Recovery Rate Chirografari vs. Preservazione dell'Attivo (%)</h3>
+      <div class="chart-box">
+        <canvas id="italgrafScenariosChart"></canvas>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Parametro / Indice di Efficacia</th>
+            <th class="num">Concordato Semplificato (Base)</th>
+            <th class="num">Concordato Semplificato (Stressato)</th>
+            <th class="num">Concordato Liquidatorio Tardivo</th>
+            <th class="num">Liquidazione Giudiziale (Art. 121)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Svalutazione complessiva attivo</strong></td><td class="num">-55,5%</td><td class="num">-69,0%</td><td class="num">-61,0%</td><td class="num">-81,0%</td></tr>
+          <tr class="highlight"><td><strong>Totale attivo distribuibile</strong></td><td class="num">&euro; 2.866.929</td><td class="num">&euro; 2.050.000</td><td class="num">&euro; 1.805.762</td><td class="num">&euro; 1.315.723</td></tr>
+          <tr><td><strong>Costi della procedura</strong></td><td class="num">&euro; 182.000</td><td class="num">&euro; 182.000</td><td class="num">&euro; 225.845</td><td class="num">&euro; 111.836</td></tr>
+          <tr><td><strong>Incidenza costi su attivo</strong></td><td class="num">6,34%</td><td class="num">7,82%</td><td class="num">12,50%</td><td class="num">8,50%</td></tr>
+          <tr class="highlight"><td><strong>Recovery Rate Chirografari</strong></td><td class="num">43,93%</td><td class="num">29,03%</td><td class="num">22,00%</td><td class="num">2,00%</td></tr>
+          <tr><td><strong>Indice Preservazione Valore Attivo</strong></td><td class="num">54,56%</td><td class="num">43,84%</td><td class="num">39,31%</td><td class="num">19,38%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>Conclusioni operative:</strong> l'attivazione tempestiva del Concordato Semplificato consente il soddisfacimento integrale (100%) dei creditori prededucibili e privilegiati e garantisce ai creditori chirografari un recovery del <strong>43,93%</strong> nello scenario base e del <strong>29,03%</strong> nello scenario stressato (comunque superiore alla soglia del 20% prevista per il concordato ordinario), contro appena il <strong>2,00%</strong> ottenibile in sede di liquidazione giudiziale.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p><strong>Marco Aceti</strong> &bull; Laurea Magistrale in Management, Innovazione e Finanza (Università degli Studi di Bergamo)</p>
+    <p style="margin-top: 0.35rem; color: #94a3b8;">Elaborato sviluppato nell'ambito del corso di Tecnica Professionale per la Gestione del Rischio e della Crisi d'Impresa.</p>
+  </div>
+</footer>
+
+<script>
+  // Grafico 1: Andamento Fatturato e Z'-Score di Altman (2022-2024)
+  const ctxCrisis = document.getElementById('italgrafCrisisChart').getContext('2d');
+  new Chart(ctxCrisis, {
+    type: 'bar',
+    data: {
+      labels: ['2022', '2023', '2024'],
+      datasets: [
+        {
+          label: 'Fatturato (€ Milioni)',
+          data: [7.50, 4.20, 0.72],
+          backgroundColor: 'rgba(15, 41, 66, 0.85)',
+          borderRadius: 4,
+          yAxisID: 'y'
+        },
+        {
+          label: "Z'-Score di Altman",
+          data: [1.53, -0.21, -1.20],
+          type: 'line',
+          borderColor: '#b83a2d',
+          backgroundColor: '#b83a2d',
+          borderWidth: 3,
+          pointRadius: 5,
+          tension: 0.2,
+          yAxisID: 'y1'
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom' }
+      },
+      scales: {
+        y: {
+          type: 'linear',
+          position: 'left',
+          beginAtZero: true,
+          title: { display: true, text: 'Fatturato (€ Milioni)' },
+          ticks: { callback: val => '€ ' + val.toFixed(1) + 'M' }
+        },
+        y1: {
+          type: 'linear',
+          position: 'right',
+          min: -2,
+          max: 3.5,
+          grid: { drawOnChartArea: false },
+          title: { display: true, text: "Z'-Score di Altman" }
+        }
+      }
+    }
+  });
+
+  // Grafico 2: Confronto Scenari Procedurali
+  const ctxScen = document.getElementById('italgrafScenariosChart').getContext('2d');
+  new Chart(ctxScen, {
+    type: 'bar',
+    data: {
+      labels: [
+        'Concordato Semplificato (Base)',
+        'Concordato Semplificato (Stressato)',
+        'Concordato Liquidatorio Tardivo',
+        'Liquidazione Giudiziale (Art. 121)'
+      ],
+      datasets: [
+        {
+          label: 'Recovery Rate Chirografari (%)',
+          data: [43.93, 29.03, 22.00, 2.00],
+          backgroundColor: '#b83a2d',
+          borderRadius: 4
+        },
+        {
+          label: 'Indice Preservazione Valore Attivo (%)',
+          data: [54.56, 43.84, 39.31, 19.38],
+          backgroundColor: '#0f2942',
+          borderRadius: 4
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom' },
+        tooltip: {
+          callbacks: {
+            label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)}%`
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 65,
+          ticks: { callback: val => val + '%' }
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
