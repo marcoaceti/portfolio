@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valutazione Economico-Finanziaria: Caso Pagani S.p.A. | Marco Aceti</title>
+  <meta name="description" content="Valutazione d'azienda di Pagani Automobili S.p.A. tramite modelli Discounted Cash Flow (FCFO/FCFE), CAPM, rating sintetico Damodaran e multipli di mercato.">
+  
+  <!-- Open Graph / LinkedIn Preview Metadata -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Valutazione Economico-Finanziaria: Caso Pagani Automobili S.p.A.">
+  <meta property="og:description" content="Analisi DCF Asset-Side ed Equity-Side (WACC 6,79%, Ke 10,13%) e valutazione relativa su 10 peers quotati (Luxury Automotive &amp; Luxury).">
+  <meta property="og:image" content="https://marcoaceti.github.io/portfolio/og-pagani.png">
+  <meta property="og:url" content="https://marcoaceti.github.io/portfolio/pagani.html">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --primary: #0f2942;
+      --secondary: #1e4e79;
+      --accent: #b83a2d;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: #ffffff;
+      padding: 3.2rem 1.5rem 2.8rem;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      margin-bottom: 1.25rem;
+    }
+
+    .top-nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .top-nav a:hover { color: #ffffff; }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+    }
+
+    header p.subtitle {
+      color: #cbd5e1;
+      max-width: 780px;
+      font-size: 1.02rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-top: 1rem;
+    }
+
+    nav.toc {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav.toc .container {
+      display: flex;
+      gap: 1.5rem;
+      padding: 0.85rem 1.5rem;
+      overflow-x: auto;
+    }
+
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    nav.toc a:hover { color: var(--accent); }
+
+    main { padding: 2.5rem 1.5rem 4rem; }
+
+    section { margin-bottom: 3rem; }
+
+    h2.section-title {
+      font-size: 1.45rem;
+      color: var(--primary);
+      border-left: 4px solid var(--accent);
+      padding-left: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.2rem;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+    }
+
+    .chart-box {
+      position: relative;
+      height: 300px;
+      width: 100%;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      margin-top: 0.75rem;
+    }
+
+    th, td {
+      padding: 0.7rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    tr.highlight { background-color: #f8fafc; font-weight: 600; }
+
+    ul.clean-list {
+      padding-left: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    ul.clean-list li { margin-bottom: 0.45rem; }
+
+    .callout {
+      background: #eff6ff;
+      border-left: 4px solid var(--secondary);
+      padding: 1.1rem 1.3rem;
+      border-radius: 0 6px 6px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    footer {
+      background: var(--primary);
+      color: #cbd5e1;
+      padding: 2rem 1.5rem;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="top-nav"><a href="index.html">&larr; Torna all'indice del Portfolio</a></div>
+    <div class="badge">Università degli Studi di Bergamo &bull; Corporate Valuation</div>
+    <h1>Valutazione Economico-Finanziaria: Caso Pagani Automobili S.p.A.</h1>
+    <p class="subtitle">Stima del capitale economico mediante modelli Discounted Cash Flow (Asset-Side ed Equity-Side), determinazione del WACC con approccio CAPM e rating sintetico, e valutazione relativa su un campione ibrido di dieci società quotate.</p>
+    <div class="meta-bar">
+      <span><strong>Autore:</strong> Marco Aceti</span>
+      <span><strong>Team di progetto:</strong> M. Aceti, L. Baioni, F. Mapelli, M. Mastrangelo, G. Moroni, A. Paganoni</span>
+      <span><strong>Metodologie:</strong> DCF (FCFO / FCFE), CAPM, Synthetic Rating, Multipli di Mercato</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="container">
+    <a href="#profilo">1. Profilo &amp; Flussi Storici</a>
+    <a href="#wacc">2. Stima del WACC e CAPM</a>
+    <a href="#dcf">3. Proiezioni e Modello DCF</a>
+    <a href="#multipli">4. Multipli e Sintesi Valutativa</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- SEZIONE 1: PROFILO E FLUSSI STORICI -->
+  <section id="profilo">
+    <h2 class="section-title">1. Profilo Aziendale e Ricostruzione dei Flussi Storici (2019&ndash;2023)</h2>
+    <p style="margin-bottom: 1.25rem;">Fondata nel 1992 da Horacio Pagani a Modena (ATECO 29.1), Pagani Automobili S.p.A. opera nella nicchia delle hypercar artigianali ad altissima esclusività (Zonda, Huayra, Utopia), combinando ingegneria dei materiali compositi e posizionamento da maison del lusso. Nel 2023 la società ha registrato ricavi per <strong>&euro; 150,43 milioni</strong> (+8,68% YoY) con 205 dipendenti.</p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Fatturato 2023</div>
+        <div class="kpi-value">&euro; 150,43M</div>
+        <div class="kpi-sub">+8,68% rispetto al 2022 &bull; EBITDA &euro; 69,21M</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">WACC Stimato</div>
+        <div class="kpi-value">6,79%</div>
+        <div class="kpi-sub">Ke 10,13% &bull; Kd netto 2,82% (Rating BBB)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">PFN al 31/12/2023</div>
+        <div class="kpi-value">-&euro; 134,99M</div>
+        <div class="kpi-sub">Cassa netta positiva (&euro; 136,25M liquidità)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Equity Value (DCF)</div>
+        <div class="kpi-value">&euro; 586,4M &ndash; 1,76B</div>
+        <div class="kpi-sub">Equity-Side &euro; 586,38M &bull; Asset-Side &euro; 1.760,06M</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Ricostruzione Storica di FCFO e FCFE (dati in migliaia di &euro;, aliquota fiscale 30%)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Grandezza Finanziaria (&euro;/000)</th>
+              <th class="num">2019</th>
+              <th class="num">2020</th>
+              <th class="num">2021</th>
+              <th class="num">2022</th>
+              <th class="num">2023</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Risultato Operativo (EBIT)</strong></td><td class="num">36.409,10</td><td class="num">44.862,42</td><td class="num">49.985,63</td><td class="num">47.648,85</td><td class="num">48.720,57</td></tr>
+            <tr><td><strong>NOPAT (EBIT &times; 70%)</strong></td><td class="num">25.486,37</td><td class="num">31.403,70</td><td class="num">34.989,94</td><td class="num">33.354,20</td><td class="num">34.104,40</td></tr>
+            <tr><td>+ Ammortamenti, svalutazioni e accantonamenti</td><td class="num">4.325,00</td><td class="num">7.368,33</td><td class="num">6.150,01</td><td class="num">15.517,00</td><td class="num">20.489,00</td></tr>
+            <tr class="highlight"><td><strong>Autofinanziamento Netto</strong></td><td class="num">29.811,37</td><td class="num">38.772,02</td><td class="num">41.139,95</td><td class="num">48.871,20</td><td class="num">54.593,40</td></tr>
+            <tr><td>&plusmn; Variazione CCNO, TFR e Fondi</td><td class="num">-12.356,33</td><td class="num">-26.872,46</td><td class="num">-5.803,22</td><td class="num">-15.532,09</td><td class="num">+5.373,05</td></tr>
+            <tr><td><strong>Flusso di Cassa Operativo Corrente (FCOC)</strong></td><td class="num">17.455,04</td><td class="num">11.899,56</td><td class="num">35.336,73</td><td class="num">33.339,11</td><td class="num">59.966,45</td></tr>
+            <tr><td>&plusmn; Flussi da Capex (Imm. Materiali e Immateriali)</td><td class="num">+3.323,00</td><td class="num">+4.059,00</td><td class="num">+6.522,00</td><td class="num">+70.168,00</td><td class="num">-8.354,00</td></tr>
+            <tr class="highlight"><td><strong>Free Cash Flow Operativo (FCFO)</strong></td><td class="num">20.778,04</td><td class="num">15.958,56</td><td class="num">41.858,73</td><td class="num">103.507,11</td><td class="num">51.612,45</td></tr>
+            <tr><td>&plusmn; Gestione Finanziaria netta e Scudo Fiscale</td><td class="num">+194,50</td><td class="num">+282,29</td><td class="num">+266,59</td><td class="num">+1.183,08</td><td class="num">+3.736,26</td></tr>
+            <tr class="highlight"><td><strong>Free Cash Flow to Equity (FCFE)</strong></td><td class="num">20.972,55</td><td class="num">16.240,85</td><td class="num">42.125,32</td><td class="num">104.690,19</td><td class="num">55.348,72</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 2: WACC E CAPM -->
+  <section id="wacc">
+    <h2 class="section-title">2. Stima del Costo del Capitale (WACC) e Panel di Peers</h2>
+    <div class="two-col">
+      <div class="card">
+        <h3>Parametri CAPM, Costo del Debito e Struttura Finanziaria</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Parametro</th>
+              <th>Fonte / Metodologia</th>
+              <th class="num">Valore</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Risk-Free Rate ($R_f$)</strong></td><td>Bund tedesco 10Y (18/03/2025)</td><td class="num">2,83%</td></tr>
+            <tr><td><strong>Beta ($\beta$)</strong></td><td>Media 10 peers quotati</td><td class="num">1,005</td></tr>
+            <tr><td><strong>Equity Risk Premium (ERP)</strong></td><td>Tavole Damodaran Italia (gen. 2025)</td><td class="num">7,26%</td></tr>
+            <tr class="highlight"><td><strong>Costo dell'Equity ($K_e$)</strong></td><td>$R_f + \beta \times \text{ERP}$</td><td class="num">10,13%</td></tr>
+            <tr><td><strong>Default Spread</strong></td><td>Rating sintetico BBB (Damodaran)</td><td class="num">1,20%</td></tr>
+            <tr><td><strong>Aliquota Fiscale ($t_c$)</strong></td><td>Media effettiva storica (29,6% arr.)</td><td class="num">30,00%</td></tr>
+            <tr class="highlight"><td><strong>Costo del Debito Netto ($K_d$)</strong></td><td>$(R_f + \text{Spread}) \times (1 - t_c)$</td><td class="num">2,82%</td></tr>
+            <tr><td><strong>Pesi Struttura ($W_e$ / $W_d$)</strong></td><td>Equity &euro; 197,89M / Debito &euro; 166,80M</td><td class="num">54,26% / 45,74%</td></tr>
+            <tr class="highlight"><td><strong>WACC</strong></td><td>$K_e \cdot W_e + K_d \cdot W_d$</td><td class="num">6,79%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Campione Ibrido di Comparabili (80% Auto / 20% Luxury)</h3>
+        <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 0.6rem;">Per cogliere sia la natura industriale sia il posizionamento aspirazionale del marchio, il beta settoriale è stato stimato su 10 società quotate:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Cluster Settoriale</th>
+              <th>Società Quotate</th>
+              <th class="num">Beta Individuali</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Luxury &amp; Performance Auto</strong></td>
+              <td>Ferrari (RACE), Porsche (P911), Mercedes-Benz, BMW</td>
+              <td class="num">0,67 &bull; 1,18 &bull; 1,00 &bull; 0,98</td>
+            </tr>
+            <tr>
+              <td><strong>Global Automotive</strong></td>
+              <td>Volkswagen, Toyota, General Motors, Ford</td>
+              <td class="num">1,13 &bull; 0,24 &bull; 1,28 &bull; 1,43</td>
+            </tr>
+            <tr>
+              <td><strong>Pure Luxury Goods</strong></td>
+              <td>LVMH Mo&euml;t Hennessy, Christian Dior SE</td>
+              <td class="num">1,07 &bull; 1,07</td>
+            </tr>
+            <tr class="highlight">
+              <td colspan="2"><strong>Media Aritmetica Beta Campione</strong></td>
+              <td class="num">1,005</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 3: DCF -->
+  <section id="dcf">
+    <h2 class="section-title">3. Proiezioni Top-Down e Modello Discounted Cash Flow (2024&ndash;2028)</h2>
+    <p style="margin-bottom: 1.25rem;">I flussi prospettici sono stati proiettati su un orizzonte esplicito di cinque anni applicando il tasso di crescita composito annuo del settore globale (<strong>$g = 4,30\%$</strong>, fonte GlobalData), con stima del Terminal Value perpetuo al 2028.</p>
+
+    <div class="card" style="margin-bottom: 1.5rem;">
+      <h3>Dinamica Storica e Prospettica dei Flussi di Cassa: FCFO vs. FCFE (&euro; Milioni)</h3>
+      <div class="chart-box">
+        <canvas id="paganiCashFlowChart"></canvas>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Approccio Asset-Side (FCFO)</h3>
+        <ul class="clean-list" style="font-size: 0.9rem;">
+          <li><strong>Somma FCFO attualizzati (2024&ndash;2028):</strong> &euro; 240,57 milioni</li>
+          <li><strong>Terminal Value attualizzato (al WACC 6,79%):</strong> &euro; 1.384,50 milioni</li>
+          <li><strong>Enterprise Value (EV):</strong> &euro; 1.625,07 milioni</li>
+          <li><strong>Rettifica PFN (-&euro; 134,99M cassa netta):</strong> +&euro; 134,99 milioni</li>
+          <li><strong>Equity Value ($W_{\text{Asset-Side}}$):</strong> <strong>&euro; 1.760,06 milioni</strong></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Approccio Equity-Side (FCFE)</h3>
+        <ul class="clean-list" style="font-size: 0.9rem;">
+          <li><strong>Flusso FCFE annuo stimato (2024&ndash;2028):</strong> &euro; 55,35 milioni</li>
+          <li><strong>Somma FCFE attualizzati (al $K_e$ 10,13%):</strong> &euro; 209,12 milioni</li>
+          <li><strong>Terminal Value attualizzato (al $K_e$ 10,13%):</strong> &euro; 377,26 milioni</li>
+          <li><strong>Equity Value ($W_{\text{Equity-Side}}$):</strong> <strong>&euro; 586,38 milioni</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 4: MULTIPLI E CONFRONTO -->
+  <section id="multipli">
+    <h2 class="section-title">4. Valutazione Relativa (Multipli) e Sintesi Comparata</h2>
+
+    <div class="card" style="margin-bottom: 1.5rem;">
+      <h3>Confronto tra le Stime di Equity Value per Metodologia (&euro; Milioni)</h3>
+      <div class="chart-box">
+        <canvas id="paganiValuationChart"></canvas>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Metodologia</th>
+            <th>Base di Calcolo (Bilancio 2023)</th>
+            <th class="num">Parametro / Multiplo</th>
+            <th class="num">Equity Value (&euro;M)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td><strong>DCF Asset-Side</strong></td>
+            <td>FCFO prospettici + TV (WACC 6,79%, $g$ 4,30%) &minus; PFN</td>
+            <td class="num">$WACC - g = 2,49\%$</td>
+            <td class="num">&euro; 1.760,06M</td>
+          </tr>
+          <tr>
+            <td><strong>Multiplo EV/EBITDA</strong></td>
+            <td>EBITDA 2023 (&euro; 69,21M) &times; 8,85x &minus; PFN (-&euro; 134,99M)</td>
+            <td class="num">8,85x (Auto 8,96x / Lux 8,43x)</td>
+            <td class="num">&euro; 747,70M</td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>DCF Equity-Side</strong></td>
+            <td>FCFE prospettici + TV ($K_e$ 10,13%, $g$ 4,30%)</td>
+            <td class="num">$K_e - g = 5,83\%$</td>
+            <td class="num">&euro; 586,38M</td>
+          </tr>
+          <tr>
+            <td><strong>Multiplo P/E</strong></td>
+            <td>Utile Netto 2023 (&euro; 36,73M) &times; P/E medio 10 peers</td>
+            <td class="num">13,44x (Auto 11,76x / Lux 20,15x)</td>
+            <td class="num">&euro; 493,59M</td>
+          </tr>
+          <tr>
+            <td><strong>Multiplo P/SALES</strong></td>
+            <td>Ricavi 2023 (&euro; 150,43M) &times; P/S medio 10 peers</td>
+            <td class="num">1,84x</td>
+            <td class="num">&euro; 277,24M</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>Interpretazione della forchetta valutativa:</strong> il range ottenuto riflette la doppia natura economica di Pagani S.p.A. Da un lato, i multipli medi risentono della presenza nel campione di costruttori <em>automotive</em> generalisti ad alti volumi (che comprimono il P/SALES e il P/E rispetto a benchmark più affini come Ferrari o LVMH); dall'altro, l'elevata generazione di cassa operativa e la cassa netta di &euro; 134,99 milioni spingono la valutazione fondamentale DCF nell'intervallo <strong>&euro; 586M &ndash; &euro; 748M</strong> nello scenario prudenziale (Equity-Side e EV/EBITDA) fino a <strong>&euro; 1,76 miliardi</strong> incorporando la crescita di lungo periodo del segmento luxury.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p><strong>Marco Aceti</strong> &bull; Laurea Magistrale in Management, Innovazione e Finanza (Università degli Studi di Bergamo)</p>
+    <p style="margin-top: 0.35rem; color: #94a3b8;">Elaborato accademico basato su dati di bilancio AIDA, tavole Damodaran (NYU Stern), GlobalData e Yahoo Finance.</p>
+  </div>
+</footer>
+
+<script>
+  // Grafico 1: FCFO vs FCFE Storici e Prospettici (2019-2028)
+  const ctxCF = document.getElementById('paganiCashFlowChart').getContext('2d');
+  new Chart(ctxCF, {
+    type: 'line',
+    data: {
+      labels: ['2019', '2020', '2021', '2022', '2023', '2024E', '2025E', '2026E', '2027E', '2028E'],
+      datasets: [
+        {
+          label: 'FCFO (€ Milioni)',
+          data: [20.78, 15.96, 41.86, 103.51, 51.61, 53.83, 56.15, 58.56, 61.08, 63.71],
+          borderColor: '#0f2942',
+          backgroundColor: 'rgba(15, 41, 66, 0.08)',
+          borderWidth: 2.5,
+          tension: 0.25,
+          fill: true
+        },
+        {
+          label: 'FCFE (€ Milioni)',
+          data: [20.97, 16.24, 42.13, 104.69, 55.35, 55.35, 55.35, 55.35, 55.35, 55.35],
+          borderColor: '#b83a2d',
+          backgroundColor: 'transparent',
+          borderWidth: 2.5,
+          borderDash: [5, 4],
+          tension: 0.25
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom' },
+        tooltip: {
+          callbacks: {
+            label: ctx => `${ctx.dataset.label}: € ${ctx.parsed.y.toFixed(2)}M`
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { callback: val => '€ ' + val + 'M' }
+        }
+      }
+    }
+  });
+
+  // Grafico 2: Confronto Equity Value per Metodologia
+  const ctxVal = document.getElementById('paganiValuationChart').getContext('2d');
+  new Chart(ctxVal, {
+    type: 'bar',
+    data: {
+      labels: [
+        'DCF Asset-Side (FCFO)',
+        'Multiplo EV/EBITDA',
+        'DCF Equity-Side (FCFE)',
+        'Multiplo P/E',
+        'Multiplo P/SALES'
+      ],
+      datasets: [{
+        label: 'Equity Value Stimato (€ Milioni)',
+        data: [1760.06, 747.70, 586.38, 493.59, 277.24],
+        backgroundColor: ['#0f2942', '#1e4e79', '#b83a2d', '#475569', '#94a3b8'],
+        borderRadius: 4
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => `Equity Value: € ${ctx.parsed.x.toLocaleString('it-IT', { minimumFractionDigits: 2 })}M`
+          }
+        }
+      },
+      scales: {
+        x: {
+          beginAtZero: true,
+          ticks: { callback: val => '€ ' + val + 'M' }
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
