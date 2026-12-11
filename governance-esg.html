@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corporate Governance &amp; Valutazione Start-up | Marco Aceti</title>
+  <meta name="description" content="Analisi degli assetti di Corporate Governance di Davide Campari-Milano N.V. e valutazione pre-money (Metodi Venture Capital e Berkus) nella transizione energetica.">
+  
+  <!-- Open Graph / LinkedIn Preview Metadata -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Corporate Governance (Campari N.V.) &amp; Valutazione Pre-Money Start-up">
+  <meta property="og:description" content="Case study di Finanza Aziendale e Innovazione: Special Voting Shares, indipendenza del CdA e valutazione comparata di Sunspeker, Parco Solare Augusta e Affittochiaro.it.">
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --primary: #0f2942;
+      --secondary: #1e4e79;
+      --accent: #b83a2d;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: #ffffff;
+      padding: 3.5rem 1.5rem 3rem;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+    }
+
+    header p.subtitle {
+      color: #cbd5e1;
+      max-width: 780px;
+      font-size: 1.02rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-top: 1rem;
+    }
+
+    nav.toc {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav.toc .container {
+      display: flex;
+      gap: 1.5rem;
+      padding: 0.85rem 1.5rem;
+      overflow-x: auto;
+    }
+
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    nav.toc a:hover { color: var(--accent); }
+
+    main { padding: 2.5rem 1.5rem 4rem; }
+
+    section { margin-bottom: 3rem; }
+
+    h2.section-title {
+      font-size: 1.45rem;
+      color: var(--primary);
+      border-left: 4px solid var(--accent);
+      padding-left: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.2rem;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+    }
+
+    .chart-box {
+      position: relative;
+      height: 290px;
+      width: 100%;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      margin-top: 0.75rem;
+    }
+
+    th, td {
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    tr.highlight { background-color: #f8fafc; font-weight: 600; }
+
+    ul.clean-list {
+      padding-left: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    ul.clean-list li { margin-bottom: 0.45rem; }
+
+    .callout {
+      background: #eff6ff;
+      border-left: 4px solid var(--secondary);
+      padding: 1.1rem 1.3rem;
+      border-radius: 0 6px 6px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    footer {
+      background: var(--primary);
+      color: #cbd5e1;
+      padding: 2rem 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    footer a { color: #ffffff; text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="badge">Università degli Studi di Bergamo &bull; Finanza Aziendale e Innovazione</div>
+    <h1>Analisi di Corporate Governance e Valutazione Pre-Money nella Transizione Energetica</h1>
+    <p class="subtitle">Duplice approfondimento empirico su assetti proprietari, meccanismi di voto maggiorato e politiche retributive (Davide Campari-Milano N.V.) e sulla valutazione comparata di start-up in fase early-stage tramite Metodi Venture Capital e Berkus.</p>
+    <div class="meta-bar">
+      <span><strong>Autore:</strong> Marco Aceti</span>
+      <span><strong>Team di progetto:</strong> M. Aceti, L. Baioni, F. Mapelli, M. Mastrangelo, G. Moroni, A. Paganoni</span>
+      <span><strong>Metodologie:</strong> Governance Analysis, VC Method, Berkus Method, Multipli EV/EBITDA</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="container">
+    <a href="#campari">1. Corporate Governance: Campari N.V.</a>
+    <a href="#remunerazione">2. Comitati e Politiche Retributive</a>
+    <a href="#startup">3. Valutazione Pre-Money Start-up</a>
+    <a href="#confronto">4. Matrice Comparata e Sintesi</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- SEZIONE 1: CAMPARI -->
+  <section id="campari">
+    <h2 class="section-title">1. Assetti Proprietari e Governance: Davide Campari-Milano N.V.</h2>
+    <p style="margin-bottom: 1.25rem;">L'analisi esamina il modello di direzione e controllo di Davide Campari-Milano N.V., società capogruppo quotata sull'indice FTSE MIB e regolata dal diritto societario olandese, caratterizzata dalla separazione tra proprietà economica e potere di voto tramite meccanismi di fidelizzazione azionaria.</p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Controllo LAGFIN S.C.A.</div>
+        <div class="kpi-value">82,6%</div>
+        <div class="kpi-sub">Diritti di voto a fronte del 51,80% del capitale ordinario</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Composizione CdA</div>
+        <div class="kpi-value">11 Membri</div>
+        <div class="kpi-sub">3 Executive Directors &bull; 8 Non-Executive Directors</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Indipendenza Board</div>
+        <div class="kpi-value">45,45%</div>
+        <div class="kpi-sub">5 Consiglieri indipendenti secondo il Codice Olandese</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Diversità di Genere</div>
+        <div class="kpi-value">27,3%</div>
+        <div class="kpi-sub">3 Consigliere su 11 e profilo internazionale (IT, FR, ES)</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Leva di Controllo: Capitale Ordinario vs. Diritti di Voto</h3>
+        <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 0.75rem;">Effetto delle Special Voting Shares (SVS A e SVS B) detenute dall'azionista di maggioranza LAGFIN S.C.A.</p>
+        <div class="chart-box">
+          <canvas id="campariOwnershipChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Principali Investitori Istituzionali</h3>
+        <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 0.5rem;">Il flottante (45,70% del capitale, 15,4% dei diritti di voto) include primari fondi internazionali:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Investitore Istituzionale</th>
+              <th class="num">Quota Capitale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Morgan Stanley Investment Management Ltd</td><td class="num">2,04%</td></tr>
+            <tr><td>TIAA-CREF Investment Management LLC</td><td class="num">1,92%</td></tr>
+            <tr><td>Cedar Rock Capital Limited</td><td class="num">1,89%</td></tr>
+            <tr><td>The Vanguard Group, Inc.</td><td class="num">1,08%</td></tr>
+            <tr><td>Fidelity Management &amp; Research Co. LLC</td><td class="num">1,00%</td></tr>
+            <tr><td>Invesco Advisers, Inc.</td><td class="num">0,98%</td></tr>
+            <tr><td>BlackRock Fund Advisors</td><td class="num">0,90%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 2: COMITATI E REMUNERAZIONE -->
+  <section id="remunerazione">
+    <h2 class="section-title">2. Comitati Endoconsiliari e Allineamento degli Incentivi</h2>
+    <div class="two-col">
+      <div class="card">
+        <h3>Architettura dei Comitati Permanenti</h3>
+        <ul class="clean-list">
+          <li><strong>Comitato Controllo, Rischi e Sostenibilità:</strong> composto esclusivamente da amministratori non esecutivi a maggioranza indipendente (minimo 4 riunioni/anno). Supervisiona internal audit, informativa finanziaria e non finanziaria, gestione dei rischi e operazioni con parti correlate, incontrando il revisore esterno almeno una volta l'anno in assenza degli esecutivi.</li>
+          <li><strong>Comitato per la Remunerazione e le Nomine:</strong> composto da amministratori non esecutivi a maggioranza indipendente (minimo 2 riunioni/anno). Definisce i piani retributivi, verifica il raggiungimento dei target di performance e presidia i processi di successione e diversità del board.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Pacchetto Retributivo del Top Management</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Componente</th>
+              <th>Struttura e Vincoli</th>
+              <th class="num">Cap / Orizzonte</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Retribuzione Fissa</strong></td>
+              <td>Cash annuale basato su ruolo ed esperienza</td>
+              <td class="num">+30% max / 4 anni</td>
+            </tr>
+            <tr>
+              <td><strong>Short-Term Incentive (STI)</strong></td>
+              <td>Bonus annuale su ricavi, margini e CCNO</td>
+              <td class="num">Fino al 180% base</td>
+            </tr>
+            <tr>
+              <td><strong>Long-Term Incentive (LTI)</strong></td>
+              <td>Piano misto RSUs e PSUs (con KPI ESG) + 2 anni lock-up</td>
+              <td class="num">180% fissa / 3 anni</td>
+            </tr>
+            <tr>
+              <td><strong>Last Mile Incentive (LMI)</strong></td>
+              <td>Premio straordinario (anzianità &ge; 10 anni) + Malus/Claw-back</td>
+              <td class="num">Fino a 15x media 3y</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 3: STARTUP -->
+  <section id="startup">
+    <h2 class="section-title">3. Valutazione Pre-Money Start-up: Transizione Energetica &amp; PropTech</h2>
+    <p style="margin-bottom: 1.25rem;">Seconda parte del lavoro dedicata alla stima del valore economico <em>pre-money</em> di tre imprese in campagna di equity crowdfunding su CrowdFundMe, confrontando le valutazioni richieste dagli emittenti con due metodologie consolidate di <em>venture valuation</em>.</p>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Sunspeker (CleanTech / Fotovoltaico Estetico)</h3>
+        <p style="font-size: 0.9rem; margin-bottom: 0.6rem;">Start-up torinese (2022) titolare dei brevetti internazionali <em>See Beyond Technology</em> e <em>Invisible Energy</em>: pellicole adesive riciclabili che mimetizzano i pannelli solari o li trasformano in spazi pubblicitari mantenendo circa l'80% di efficienza energetica.</p>
+        <ul class="clean-list" style="font-size: 0.88rem;">
+          <li><strong>Trazione e finanza:</strong> preventivi attivi &gt; € 1M, pre-seed da € 128k e garanzia Invitalia Smart &amp; Start da € 760k; EBITDA prospettico al 2029 pari a € 3.398.936.</li>
+          <li><strong>Metodo Venture Capital:</strong> multiplo medio comparabili solari (First Solar, Canadian Solar, Nextracker) pari a <strong>9,78x</strong>, attualizzato con <strong>IRR 45%</strong> &rarr; Pre-money <strong>€ 4.536.111</strong> (vs € 3,50M CrowdFundMe).</li>
+          <li><strong>Metodo Berkus:</strong> valutazione prudenziale di <strong>€ 2.200.000</strong> (punteggio massimo su idea e tecnologia brevettata).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Parco Solare Augusta (Rinnovabili &amp; Economia Circolare)</h3>
+        <p style="font-size: 0.9rem; margin-bottom: 0.6rem;">Impianto fotovoltaico da 1,5 MW (999 kW attivi da aprile 2024) realizzato sull'ex sito termoelettrico Enel Tifeo di Augusta (SR) con pannelli 3Sun, tracker solari e centro di ricerca integrato con CNR e PSTS.</p>
+        <ul class="clean-list" style="font-size: 0.88rem;">
+          <li><strong>Profilo finanziario:</strong> tariffa incentivante garantita per 20 anni, rendimento atteso medio per gli investitori pari al <strong>9,60% annuo</strong> ed EBITDA a regime di € 131.231.</li>
+          <li><strong>Metodo Venture Capital:</strong> EV/EBITDA <strong>9,78x</strong> attualizzato al tasso atteso del <strong>9,60%</strong> &rarr; Pre-money <strong>€ 219.863</strong> (allineato ai € 230.855 della campagna).</li>
+          <li><strong>Metodo Berkus:</strong> valutazione pari a <strong>€ 450.000</strong>, trainata dalla solidità industriale dei partner istituzionali.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 1.5rem;">
+      <h3>Confronto Valutazioni Pre-Money per Metodologia (€)</h3>
+      <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 0.75rem;">Confronto tra valutazione proposta su CrowdFundMe, Metodo Venture Capital e Metodo Berkus (includendo il benchmark PropTech <em>Affittochiaro.it</em>).</p>
+      <div class="chart-box">
+        <canvas id="startupValuationChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 4: TABELLA COMPARATIVA -->
+  <section id="confronto">
+    <h2 class="section-title">4. Matrice Comparata delle Valutazioni</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Parametro / Metrica</th>
+          <th class="num">Sunspeker</th>
+          <th class="num">Parco Solare Augusta</th>
+          <th class="num">Affittochiaro.it</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Settore di riferimento</strong></td>
+          <td class="num">CleanTech / Solare</td>
+          <td class="num">Infrastrutture Rinnovabili</td>
+          <td class="num">PropTech / Locazioni</td>
+        </tr>
+        <tr>
+          <td><strong>Multiplo EV/EBITDA comparabili</strong></td>
+          <td class="num">9,78x</td>
+          <td class="num">9,78x</td>
+          <td class="num">18,95x</td>
+        </tr>
+        <tr>
+          <td><strong>Tasso IRR di attualizzazione</strong></td>
+          <td class="num">45,0%</td>
+          <td class="num">9,6%</td>
+          <td class="num">45,0%</td>
+        </tr>
+        <tr>
+          <td><strong>Pre-Money CrowdFundMe</strong></td>
+          <td class="num">&euro; 3.500.000</td>
+          <td class="num">&euro; 230.855</td>
+          <td class="num">&euro; 1.800.000</td>
+        </tr>
+        <tr class="highlight">
+          <td><strong>Pre-Money Metodo Venture Capital</strong></td>
+          <td class="num">&euro; 4.536.111</td>
+          <td class="num">&euro; 219.863</td>
+          <td class="num">&euro; 2.241.056</td>
+        </tr>
+        <tr class="highlight">
+          <td><strong>Pre-Money Metodo Berkus</strong></td>
+          <td class="num">&euro; 2.200.000</td>
+          <td class="num">&euro; 450.000</td>
+          <td class="num">&euro; 1.700.000</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Sintesi dell'analisi:</strong> dal confronto emerge come <strong>Sunspeker</strong> rappresenti l'opportunità d'investimento con il più elevato potenziale di creazione di valore nel medio-lungo periodo: la protezione brevettuale (<em>See Beyond</em>), le partnership industriali e la scalabilità internazionale giustificano una valutazione tramite Metodo Venture Capital superiore del 29,6% rispetto al valore pre-money fissato in campagna, offrendo un profilo di rendimento adeguato al rischio early-stage.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p><strong>Marco Aceti</strong> &bull; Laurea Magistrale in Management, Innovazione e Finanza (Università degli Studi di Bergamo)</p>
+    <p style="margin-top: 0.35rem; color: #94a3b8;">Elaborato accademico realizzato a fini di analisi finanziaria su dati pubblici (Relazioni sul Governo Societario Campari Group, Yahoo Finance, CrowdFundMe).</p>
+  </div>
+</footer>
+
+<script>
+  // Grafico 1: Campari Ownership vs Voting Power
+  const ctxCampari = document.getElementById('campariOwnershipChart').getContext('2d');
+  new Chart(ctxCampari, {
+    type: 'bar',
+    data: {
+      labels: ['LAGFIN S.C.A.', 'Flottante / Istituzionali', 'Azioni Proprie'],
+      datasets: [
+        {
+          label: '% Capitale Ordinario',
+          data: [51.80, 45.70, 2.50],
+          backgroundColor: '#1e4e79',
+          borderRadius: 4
+        },
+        {
+          label: '% Diritti di Voto (con SVS)',
+          data: [82.60, 15.40, 1.90],
+          backgroundColor: '#b83a2d',
+          borderRadius: 4
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom' },
+        tooltip: {
+          callbacks: {
+            label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)}%`
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 100,
+          ticks: { callback: val => val + '%' }
+        }
+      }
+    }
+  });
+
+  // Grafico 2: Start-up Pre-Money Valuation Comparison
+  const ctxStartup = document.getElementById('startupValuationChart').getContext('2d');
+  new Chart(ctxStartup, {
+    type: 'bar',
+    data: {
+      labels: ['Sunspeker', 'Parco Solare Augusta', 'Affittochiaro.it'],
+      datasets: [
+        {
+          label: 'Pre-Money CrowdFundMe (€)',
+          data: [3500000, 230855, 1800000],
+          backgroundColor: '#64748b',
+          borderRadius: 4
+        },
+        {
+          label: 'Metodo Venture Capital (€)',
+          data: [4536111, 219863, 2241056],
+          backgroundColor: '#0f2942',
+          borderRadius: 4
+        },
+        {
+          label: 'Metodo Berkus (€)',
+          data: [2200000, 450000, 1700000],
+          backgroundColor: '#b83a2d',
+          borderRadius: 4
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom' },
+        tooltip: {
+          callbacks: {
+            label: ctx => `${ctx.dataset.label}: € ${ctx.parsed.y.toLocaleString('it-IT')}`
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            callback: val => '€ ' + (val / 1000000).toFixed(1) + 'M'
+          }
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
