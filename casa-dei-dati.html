@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Casa dei Dati: Mercato Immobiliare, Airbnb e Mobilità a Bergamo | Marco Aceti</title>
+  <meta name="description" content="Progetto di Data Analytics e Spatial Econometrics (DADS - Università di Bergamo ed Excellera Intelligence): web scraping Casa.it e Inside Airbnb, NLP, regressione log-lineare e indice di accessibilità urbana.">
+
+  <!-- Open Graph / LinkedIn Preview Metadata -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="La Casa dei Dati: Mercato Immobiliare, Airbnb e Mobilità Urbana a Bergamo">
+  <meta property="og:description" content="Web Scraping (Casa.it & Inside Airbnb), Spatial Mapping, NLP & Sentiment Analysis, Regressione Log-Lineare (+0,91% netto/Airbnb entro 100 m) e Score di Accessibilità TPL/ZTL.">
+  <meta property="og:image" content="https://marcoaceti.github.io/portfolio/og-casa-dei-dati.png">
+  <meta property="og:url" content="https://marcoaceti.github.io/portfolio/casa-dei-dati.html">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --primary: #0f2942;
+      --secondary: #1e4e79;
+      --accent: #b83a2d;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: #ffffff;
+      padding: 3.2rem 1.5rem 2.8rem;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      margin-bottom: 1.25rem;
+    }
+
+    .top-nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .top-nav a:hover { color: #ffffff; }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+    }
+
+    header p.subtitle {
+      color: #cbd5e1;
+      max-width: 820px;
+      font-size: 1.02rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-top: 1rem;
+    }
+
+    nav.toc {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav.toc .container {
+      display: flex;
+      gap: 1.5rem;
+      padding: 0.85rem 1.5rem;
+      overflow-x: auto;
+    }
+
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    nav.toc a:hover { color: var(--accent); }
+
+    main { padding: 2.5rem 1.5rem 4rem; }
+
+    section { margin-bottom: 3rem; }
+
+    h2.section-title {
+      font-size: 1.45rem;
+      color: var(--primary);
+      border-left: 4px solid var(--accent);
+      padding-left: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.2rem;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+    }
+
+    .chart-box {
+      position: relative;
+      height: 320px;
+      width: 100%;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      margin-top: 0.75rem;
+    }
+
+    th, td {
+      padding: 0.7rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    tr.highlight { background-color: #f8fafc; font-weight: 600; }
+
+    ul.clean-list {
+      padding-left: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    ul.clean-list li { margin-bottom: 0.45rem; }
+
+    .formula-box {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.9rem 1.1rem;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.86rem;
+      color: var(--primary);
+      margin: 0.85rem 0 1.2rem;
+      overflow-x: auto;
+    }
+
+    .callout {
+      background: #eff6ff;
+      border-left: 4px solid var(--secondary);
+      padding: 1.1rem 1.3rem;
+      border-radius: 0 6px 6px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    footer {
+      background: var(--primary);
+      color: #cbd5e1;
+      padding: 2rem 1.5rem;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="top-nav"><a href="index.html">&larr; Torna all'indice del Portfolio</a></div>
+    <div class="badge">Università degli Studi di Bergamo (DADS) &bull; Partner: Excellera Intelligence</div>
+    <h1>La Casa dei Dati: Mercato Immobiliare, Airbnb e Mobilità a Bergamo</h1>
+    <p class="subtitle">Pipeline end-to-end in R e Python di web scraping (Casa.it e Inside Airbnb), geo-mapping, text mining e modellazione econometrica per isolare l'impatto delle locazioni brevi e delle infrastrutture urbane sui prezzi al metro quadro.</p>
+    <div class="meta-bar">
+      <span><strong>Team di progetto:</strong> M. Aceti, I. Cavalleri, N. Conte, A. Maver</span>
+      <span><strong>Azienda partner:</strong> Excellera Intelligence (D. Bucan, D. Iotti, F. Moretti)</span>
+      <span><strong>Stack:</strong> R (rvest, leaflet), Python (folium, scikit-learn, statsmodels)</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="container">
+    <a href="#pipeline">1. Pipeline &amp; Dataset</a>
+    <a href="#quartieri">2. Analisi Quartieri &amp; NLP</a>
+    <a href="#econometria">3. Correlazione Immobili-Airbnb</a>
+    <a href="#mobilita">4. Mobilità Urbana &amp; Score Accessibilità</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- SEZIONE 1: PIPELINE E DATASET -->
+  <section id="pipeline">
+    <h2 class="section-title">1. Architettura della Pipeline e Rilevazioni sul Mercato di Bergamo</h2>
+    <p style="margin-bottom: 1.25rem;">Muovendo dalla dinamica dell'Indice ISTAT dei Prezzi delle Case (+3,9% tendenziale nel Q2 2025), il progetto verifica empiricamente se la concentrazione di strutture Airbnb e l'accessibilità ai trasporti pubblici incidano sui valori immobiliari residenziali a Bergamo. La raccolta dati su <strong>Casa.it</strong> (18 marzo, 15 aprile e 14 maggio) è stata integrata con i dati aperti di <strong>Inside Airbnb</strong> e con i layer geografici Open Data di Regione Lombardia.</p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Annunci Casa.it (Maggio)</div>
+        <div class="kpi-value">1.511</div>
+        <div class="kpi-sub">+10,9% vs Marzo (1.362 annunci)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Prezzo/m&sup2; Mediano</div>
+        <div class="kpi-value">&euro; 2.786/m&sup2;</div>
+        <div class="kpi-sub">Prezzo mediano: &euro; 280k (114 m&sup2;)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Listing Inside Airbnb</div>
+        <div class="kpi-value">846</div>
+        <div class="kpi-sub">Mediana: &euro; 95/notte &bull; Media: &euro; 122</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Immobili con Airbnb &le; 200m</div>
+        <div class="kpi-value">86,2%</div>
+        <div class="kpi-sub">1.236 immobili (65,4% entro 100 m)</div>
+      </div>
+    </div>
+
+    <div class="three-col">
+      <div class="card">
+        <h3>1. Web Scraping &amp; Cleaning (R)</h3>
+        <ul class="clean-list" style="font-size: 0.9rem;">
+          <li><strong>Estrazione resiliente:</strong> gestione degli errori HTTP 403 tramite pause randomizzate (3,4s&ndash;4,8s) e logica di retry su 17 variabili strutturali.</li>
+          <li><strong>Parsing testuale:</strong> espressioni regolari per normalizzare prezzi, coordinate <code>lat/lon</code>, posti auto (singolo/doppio/triplo) e piano dell'immobile dalle descrizioni.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>2. Evoluzione Temporale (Mar&ndash;Mag)</h3>
+        <ul class="clean-list" style="font-size: 0.9rem;">
+          <li><strong>Offerta in aumento:</strong> da 1.362 annunci (marzo) a 1.473 (aprile) fino a 1.511 (maggio), con prevalenza di trilocali (440), quadrilocali (300) e bilocali (260).</li>
+          <li><strong>Aggiustamento prezzi:</strong> riduzione di circa &euro; 10.000 del prezzo mediano (da &euro; 290k a &euro; 280k) a fronte di una metratura mediana salita da 112 a 114 m&sup2;.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>3. Spatial Mapping (R &amp; Python)</h3>
+        <ul class="clean-list" style="font-size: 0.9rem;">
+          <li><strong>Visualizzazione multi-layer:</strong> mappe interattive in <code>leaflet</code> (R) e <code>folium</code> (Python) con clustering per quartiere, heatmap di densità Airbnb e convex hull.</li>
+          <li><strong>Hot spot turistici:</strong> identificazione di tre poli ad alta sovrapposizione (Città Alta, Bergamo Centro e Stazione).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 2: QUARTIERI E NLP -->
+  <section id="quartieri">
+    <h2 class="section-title">2. Confronto Territoriale per Quartiere e Sentiment Analysis</h2>
+    <p style="margin-bottom: 1.25rem;">L'incrocio per quartiere mostra una forte coerenza spaziale tra quotazioni di vendita al metro quadro e tariffe giornaliere su Airbnb: <strong>Città Alta</strong> guida il mercato residenziale (4.410 &euro;/m&sup2; mediani), mentre l'area dei <strong>Colli</strong> registra la tariffa Airbnb mediana più alta (150 &euro;/notte) e uno scarto di quasi 1.000 &euro;/m&sup2; tra prezzo medio (3.805 &euro;/m&sup2;) e mediano (2.817 &euro;/m&sup2;) dovuto agli immobili di lusso.</p>
+
+    <div class="card" style="margin-bottom: 1.5rem;">
+      <h3>Top 10 Quartieri di Bergamo: Prezzo/m&sup2; Mediano (Casa.it) vs. Prezzo Mediano per Notte (Airbnb)</h3>
+      <div class="chart-box">
+        <canvas id="bergamoDistrictsChart"></canvas>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Text Mining &amp; Sentiment Analysis (1.511 Annunci)</h3>
+        <p style="font-size: 0.92rem; margin-bottom: 0.75rem;">L'analisi lessicale delle descrizioni evidenzia la centralità di <em>bagno</em> (1.165 ricorrenze) e <em>cucina</em> (1.038), accompagnati dagli aggettivi <em>ampio</em> (860) e <em>ideale</em> (742). Classificando il sentiment normalizzato per lunghezza del testo emerge un premio di prezzo significativo per gli annunci con linguaggio positivo:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Classe Sentiment</th>
+              <th class="num">N. Annunci</th>
+              <th class="num">Prezzo/m&sup2; Mediano</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight"><td><strong>Positivo</strong></td><td class="num">1.466</td><td class="num">&euro; 2.800/m&sup2;</td></tr>
+            <tr><td><strong>Neutro</strong></td><td class="num">44</td><td class="num">&euro; 1.412/m&sup2;</td></tr>
+            <tr><td><strong>Negativo</strong></td><td class="num">1</td><td class="num">&euro; 1.037/m&sup2;</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Correlazioni Strutturali e Dotazioni</h3>
+        <ul class="clean-list" style="font-size: 0.92rem;">
+          <li><strong>Frazionamento e tagli piccoli:</strong> i <strong>monolocali</strong> registrano il prezzo/m&sup2; mediano più elevato (~3.970 &euro;/m&sup2;), riflettendo la redditività da messa a reddito e il frazionamento immobiliare.</li>
+          <li><strong>Correlazioni lineari (Pearson):</strong> forte legame tra metratura e numero locali ($r = 0,80$), prezzo per locale e prezzo di vendita ($r = 0,75$), numero bagni e metratura ($r = 0,72$).</li>
+          <li><strong>Copertura box auto:</strong> mediana cittadina del <strong>54%</strong> (picco assoluto a Centro Sant'Alessandro con 110 box; incidenza relativa massima a Campagnola-Aeroporto con il 77%).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 3: ECONOMETRIA IMMOBILI-AIRBNB -->
+  <section id="econometria">
+    <h2 class="section-title">3. Modellazione Econometrica: Effetto Netto di Airbnb sul Prezzo/m&sup2;</h2>
+    <p style="margin-bottom: 0.75rem;">Poiché sia i prezzi immobiliari sia gli alloggi Airbnb tendono a concentrarsi nelle aree centrali, una regressione semplice sovrastimerebbe l'effetto delle locazioni brevi (+2,58% entro 100 m; +1,03% entro 200 m). Per isolare l'impatto netto è stato stimato un modello <strong>log-lineare multivariato</strong> (1.087 gradi di libertà, $R^2 = 0,3164$, $R^2_{\text{adj}} = 0,3132$, $F = 100,6$, $p &lt; 2,2 \times 10^{-16}$) controllando per distanza da Città Alta e dotazioni dell'immobile:</p>
+
+    <div class="formula-box">
+      log(Prezzo/m&sup2;) = 8,2247 &minus; 0,2095 &middot; d_CA + 0,00911 &middot; n_Airbnb100m + 0,1629 &middot; Ascensore + 0,1716 &middot; AriaCond &minus; 0,04759 &middot; n_Locali + &epsilon;
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Decomposizione Effetto Marginale (+1 Airbnb)</h3>
+        <div class="chart-box" style="height: 275px;">
+          <canvas id="airbnbDecompositionChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Stime del Modello Log-Lineare (Raggio 100 m)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Variabile Esplicativa</th>
+              <th class="num">Coeff. &beta;</th>
+              <th class="num">Impatto %</th>
+              <th class="num">p-value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Distanza da Città Alta (km)</strong></td><td class="num">-0,2095</td><td class="num">-18,9%</td><td class="num">&lt; 2e-16</td></tr>
+            <tr class="highlight"><td><strong>N. Airbnb entro 100 m</strong></td><td class="num">+0,00911</td><td class="num">+0,91%</td><td class="num">0,00029</td></tr>
+            <tr><td><strong>Presenza Ascensore</strong></td><td class="num">+0,1629</td><td class="num">+17,7%</td><td class="num">9,5e-11</td></tr>
+            <tr><td><strong>Aria Condizionata</strong></td><td class="num">+0,1716</td><td class="num">+18,7%</td><td class="num">4,2e-15</td></tr>
+            <tr><td><strong>Numero Locali</strong></td><td class="num">-0,04759</td><td class="num">-4,6%</td><td class="num">3,7e-09</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 4: MOBILITA URBANA -->
+  <section id="mobilita">
+    <h2 class="section-title">4. Mobilità Urbana, ZTL e Indice Sintetico di Accessibilità</h2>
+    <p style="margin-bottom: 1.25rem;">Nella fase conclusiva il dataset immobiliare è stato arricchito con i layer geografici delle fermate del trasporto pubblico locale (bus, tram TEB, funicolare), dei perimetri ZTL e delle piste ciclabili del Comune di Bergamo, sintetizzati in uno <strong>Score di Accessibilità</strong> ponderato (<strong>40%</strong> fermate TPL, <strong>30%</strong> piste ciclabili, <strong>30%</strong> zone ZTL) e integrati in una dashboard interattiva in Leaflet.js.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Variabile Spaziale / Infrastrutturale</th>
+            <th>Fonte Dati</th>
+            <th class="num">Correlazione Spearman (&rho;) con Prezzo/m&sup2;</th>
+            <th>Interpretazione Economica</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight"><td><strong>Distanza da Città Alta</strong></td><td>Calcolo geodetico</td><td class="num">-0,47</td><td>Forte gradiente centro-periferia</td></tr>
+          <tr class="highlight"><td><strong>Fermate TPL entro 500 m</strong></td><td>Overpass Turbo / G. Maps</td><td class="num">+0,36</td><td>Premio di connettività al trasporto pubblico</td></tr>
+          <tr class="highlight"><td><strong>Score di Accessibilità (40/30/30)</strong></td><td>Elaborazione proprietaria</td><td class="num">+0,30</td><td>Associazione positiva con l'accessibilità integrata</td></tr>
+          <tr><td><strong>Localizzazione in ZTL</strong></td><td>Open Data Reg. Lombardia</td><td class="num">+0,22</td><td>Premio legato alla centralità storica</td></tr>
+          <tr><td><strong>Distanza da pista ciclabile</strong></td><td>Open Data Reg. Lombardia</td><td class="num">+0,10</td><td>Effetto debole/non lineare sulle quotazioni</td></tr>
+          <tr><td><strong>Distanza dalla fermata più vicina</strong></td><td>Overpass Turbo</td><td class="num">-0,05</td><td>Riduzione progressiva oltre i 250&ndash;500 metri</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>Sintesi e sviluppi futuri:</strong> a parità di caratteristiche strutturali e distanza dal centro storico, la prossimità alle strutture Airbnb genera un premio statistico positivo e significativo (+0,91% per singolo annuncio entro 100 m), affiancato dalla densità di fermate TPL entro 500 m (&rho; = 0,36). L'architettura è predisposta per l'automazione giornaliera dello scraping e l'integrazione di layer censuari sul reddito, poli universitari, cantieri urbanistici e strutture ricettive tradizionali.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p><strong>Marco Aceti</strong> &bull; Corso di Perfezionamento DADS &ndash; Data Analyst per Decisioni Strategiche (Università degli Studi di Bergamo)</p>
+    <p style="margin-top: 0.35rem; color: #94a3b8;">Project work realizzato in collaborazione con Excellera Intelligence (19 giugno 2026).</p>
+  </div>
+</footer>
+
+<script>
+  // Grafico 1: Top 10 Quartieri Bergamo - Prezzo/mq Casa.it vs Prezzo/notte Airbnb
+  const ctxDist = document.getElementById('bergamoDistrictsChart').getContext('2d');
+  new Chart(ctxDist, {
+    type: 'bar',
+    data: {
+      labels: [
+        'Città Alta',
+        'Centro Papa Giovanni XXIII',
+        'Centro Pignolo',
+        'Centro Sant\'Alessandro',
+        'Borgo Palazzo',
+        'Borgo S. Caterina-Corridoni',
+        'Colli',
+        'Villaggio Sposi-Ospedale',
+        'Malpensata-Canovine',
+        'Celadina-Boccaleone'
+      ],
+      datasets: [
+        {
+          label: 'Prezzo/m² Mediano Casa.it (€)',
+          data: [4410, 3800, 3667, 3444, 3017, 2900, 2817, 2481, 1786, 1908],
+          backgroundColor: 'rgba(15, 41, 66, 0.88)',
+          borderRadius: 4,
+          yAxisID: 'y'
+        },
+        {
+          label: 'Prezzo Mediano per Notte Airbnb (€)',
+          data: [114, 117, 94, 91, 86, 88, 150, 86, 84, 82],
+          type: 'line',
+          borderColor: '#b83a2d',
+          backgroundColor: '#b83a2d',
+          borderWidth: 3,
+          pointRadius: 5,
+          tension: 0.2,
+          yAxisID: 'y1'
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom' }
+      },
+      scales: {
+        y: {
+          type: 'linear',
+          position: 'left',
+          beginAtZero: true,
+          title: { display: true, text: 'Prezzo/m² Mediano (€)' },
+          ticks: { callback: val => '€ ' + val.toLocaleString('it-IT') }
+        },
+        y1: {
+          type: 'linear',
+          position: 'right',
+          beginAtZero: true,
+          max: 180,
+          grid: { drawOnChartArea: false },
+          title: { display: true, text: 'Tariffa Airbnb (€/notte)' },
+          ticks: { callback: val => '€ ' + val }
+        }
+      }
+    }
+  });
+
+  // Grafico 2: Decomposizione dell'effetto marginale di +1 Airbnb sul prezzo/m²
+  const ctxDecomp = document.getElementById('airbnbDecompositionChart').getContext('2d');
+  new Chart(ctxDecomp, {
+    type: 'bar',
+    data: {
+      labels: ['Raggio 100 m (Totale: +2,58%)', 'Raggio 200 m (Totale: +1,03%)'],
+      datasets: [
+        {
+          label: 'Effetto Netto Airbnb (%)',
+          data: [0.91, 0.26],
+          backgroundColor: '#b83a2d',
+          borderRadius: 4
+        },
+        {
+          label: 'Quota Spiegata dalla Centralità (%)',
+          data: [1.66, 0.77],
+          backgroundColor: '#1e4e79',
+          borderRadius: 4
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom' },
+        tooltip: {
+          callbacks: {
+            label: ctx => `${ctx.dataset.label}: +${ctx.parsed.y.toFixed(2)}%`
+          }
+        }
+      },
+      scales: {
+        x: { stacked: true },
+        y: {
+          stacked: true,
+          beginAtZero: true,
+          max: 3.0,
+          ticks: { callback: val => '+' + val.toFixed(1) + '%' }
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
