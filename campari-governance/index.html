@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Davide Campari-Milano N.V. — Corporate Governance — Marco Aceti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7fafa;
+      --surface: #ffffff;
+      --surface-tint: #eef4f4;
+      --ink: #0e3a3b;
+      --ink-body: #3d5253;
+      --ink-muted: #5f7475;
+      --eyebrow: #1d6365;
+      --border: #d8e2e2;
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.84rem;
+    }
+
+    .topbar-brand {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .topbar-link {
+      color: var(--ink-body);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .topbar-link:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--eyebrow);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 60px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.45rem, 4.1vw, 3.45rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 18px 0 22px;
+      color: var(--ink);
+    }
+
+    .hero-subtitle {
+      font-size: 1.04rem;
+      color: var(--ink-body);
+      max-width: 480px;
+      margin-bottom: 28px;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background-color: var(--ink);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 15px 24px;
+      border-radius: 8px;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-badge {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: #b8d0d0;
+    }
+
+    .btn-text-link {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .hero-meta {
+      margin-top: 22px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-card {
+      background-color: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 14px 34px rgba(14, 58, 59, 0.06);
+      width: 100%;
+      max-width: 350px;
+    }
+
+    .hero-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      background: #ffffff;
+    }
+
+    .hero-caption {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* KPI Strip */
+    .kpi-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 34px 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .kpi-item {
+      padding: 0 28px;
+      border-right: 1px solid var(--border);
+    }
+
+    .kpi-item:first-child {
+      padding-left: 0;
+    }
+
+    .kpi-item:last-child {
+      border-right: none;
+    }
+
+    .kpi-value {
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .kpi-label {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Editorial Section */
+    .project-section {
+      padding: 72px 0 60px;
+      display: grid;
+      grid-template-columns: 0.36fr 0.64fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .project-content h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.95rem, 3.1vw, 2.45rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      margin-bottom: 20px;
+      color: var(--ink);
+    }
+
+    .project-content p {
+      font-size: 0.98rem;
+      color: var(--ink-body);
+      margin-bottom: 22px;
+      line-height: 1.72;
+    }
+
+    .project-content h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 26px 0 10px;
+    }
+
+    /* Process Grid */
+    .process-section {
+      padding: 8px 0 60px;
+    }
+
+    .process-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+    }
+
+    .step-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--eyebrow);
+      margin-bottom: 8px;
+    }
+
+    .step-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      font-size: 0.92rem;
+      color: var(--ink-body);
+      line-height: 1.62;
+    }
+
+    /* Structured Findings Cards */
+    .findings-section {
+      padding: 8px 0 64px;
+    }
+
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .detail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px 28px;
+    }
+
+    .card-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--eyebrow);
+      margin-bottom: 8px;
+    }
+
+    .detail-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .detail-card p {
+      font-size: 0.92rem;
+      color: var(--ink-body);
+      line-height: 1.62;
+      margin-bottom: 14px;
+    }
+
+    .metric-list {
+      list-style: none;
+      border-top: 1px solid #edf2f2;
+      padding-top: 12px;
+      font-size: 0.85rem;
+    }
+
+    .metric-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid #f2f6f6;
+      color: var(--ink-body);
+    }
+
+    .metric-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .metric-list strong {
+      color: var(--ink);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .disclaimer {
+      margin-top: 22px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      background-color: var(--ink);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 44px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 56px;
+    }
+
+    .cta-banner .eyebrow {
+      color: #8ab8b9;
+    }
+
+    .cta-banner h2 {
+      font-family: var(--serif);
+      font-size: 2.15rem;
+      font-weight: 400;
+      margin: 8px 0 10px;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .cta-banner p {
+      font-size: 0.92rem;
+      color: #cfe0e0;
+      line-height: 1.6;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: #ffffff;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 15px 28px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-white:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary-link {
+      font-size: 0.8rem;
+      color: #b8d0d0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .btn-secondary-link:hover {
+      color: #ffffff;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    footer strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .footer-right {
+      text-align: right;
+    }
+
+    footer a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .project-section,
+      .findings-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .kpi-strip,
+      .process-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .kpi-item {
+        padding: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 20px;
+      }
+
+      .kpi-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .cta-banner,
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .cta-actions,
+      .footer-right {
+        align-items: flex-start;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <nav class="topbar" aria-label="Portfolio navigation">
+      <a class="topbar-brand" href="https://marcoaceti.github.io/portfolio/">Marco Aceti &middot; Portfolio</a>
+      <a class="topbar-link" href="https://marcoaceti.github.io/portfolio/">&larr; All Projects</a>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+      <div>
+        <div class="eyebrow">Selected Project &middot; 2025</div>
+        <h1>Analysing Campari&rsquo;s corporate governance and executive incentives.</h1>
+        <p class="hero-subtitle">
+          Examining ownership concentration, Special Voting Shares (SVS A and SVS B), Board composition, permanent committee charters, and multi-year executive incentive alignment at Davide Campari-Milano N.V.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="CAMPARI - CORPORATE GOVERNANCE.pdf" download="CAMPARI - CORPORATE GOVERNANCE.pdf">
+            <span>Download report</span>
+            <span class="btn-badge">PDF &middot; 14 pages</span>
+          </a>
+          <a class="btn-text-link" href="CAMPARI - CORPORATE GOVERNANCE.pdf" target="_blank" rel="noopener">
+            Open in browser
+          </a>
+        </div>
+        <div class="hero-meta">
+          Corporate Governance &amp; Board Analysis &middot; University of Bergamo<br />
+          Six-member team report &middot; Italian
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <img src="campari-cover.png" alt="Cover page of the Davide Campari-Milano N.V. Corporate Governance Analysis report" />
+        </div>
+        <div class="hero-caption">Report cover &middot; Davide Campari-Milano N.V.</div>
+      </div>
+    </header>
+
+    <!-- KPI Strip -->
+    <section class="kpi-strip" aria-label="Campari governance highlights">
+      <div class="kpi-item">
+        <div class="kpi-value">82.6%</div>
+        <div class="kpi-label">LAGFIN S.C.A. voting power via Special Voting Shares</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-value">45.45%</div>
+        <div class="kpi-label">independent Board members (5 of 11 directors)</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-value">180% cap</div>
+        <div class="kpi-label">max STI &amp; LTI variable pay with 2-year holding lock-up</div>
+      </div>
+    </section>
+
+    <!-- Project Overview & Contribution -->
+    <section class="project-section">
+      <div class="eyebrow">The Project</div>
+      <div class="project-content">
+        <h2>Balancing concentrated family control with Dutch-law board oversight.</h2>
+        <p>
+          Listed on Borsa Italiana&rsquo;s FTSE MIB with Dutch legal seat, Davide Campari-Milano N.V. pairs a traditional management and supervisory framework with a dual-class Special Voting Share mechanism (SVS A and SVS B). This structure grants controlling shareholder LAGFIN S.C.A. 82.6% of total voting rights on 51.80% of ordinary capital, while institutional investors &mdash; including Morgan Stanley, TIAA-CREF, Cedar Rock Capital, Vanguard, Fidelity and BlackRock &mdash; hold key minority stakes.
+        </p>
+        <h3>My contribution</h3>
+        <p>
+          Within our six-person team, I contributed across ownership and voting-rights mapping, institutional shareholder profiling, Board composition and independence analysis (including 2025 Board updates), review of the Control, Risk &amp; Sustainability and Remuneration &amp; Appointment Committees, and executive incentive alignment.
+        </p>
+      </div>
+    </section>
+
+    <!-- Analytical Framework -->
+    <section class="process-section">
+      <div class="eyebrow">Analytical Framework</div>
+      <div class="process-grid">
+        <div>
+          <div class="step-num">01</div>
+          <div class="step-title">Ownership &amp; voting structure</div>
+          <p class="step-desc">Map LAGFIN S.C.A.&rsquo;s 51.80% equity stake, SVS A/B loyalty share amplification to 82.6% voting power, and top institutional funds.</p>
+        </div>
+        <div>
+          <div class="step-num">02</div>
+          <div class="step-title">Board &amp; committee oversight</div>
+          <p class="step-desc">Evaluate the 11-member Board&rsquo;s independence (45.45%), gender and international diversity, and permanent committee charters.</p>
+        </div>
+        <div>
+          <div class="step-num">03</div>
+          <div class="step-title">Remuneration &amp; ESG alignment</div>
+          <p class="step-desc">Assess fixed salary caps, STI financial targets, PSU/RSU equity vesting with 2-year lock-ups, and malus/claw-back clauses.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Structured Findings -->
+    <section class="findings-section">
+      <div class="findings-grid">
+        <article class="detail-card">
+          <div class="card-tag">Board &amp; Committees</div>
+          <h3>Board independence and permanent governance committees</h3>
+          <p>
+            Chaired by Luca Garavoglia, the 11-member Board includes five independent Non-Executive Directors and three female directors (27%, in line with Art. 147-ter TUF), supported by two permanent committees composed exclusively of non-executive directors with independent majorities.
+          </p>
+          <ul class="metric-list">
+            <li><span>Controlling shareholder (LAGFIN)</span><strong>51.80% equity / 82.6% votes</strong></li>
+            <li><span>Independent Non-Executive Directors</span><strong>5 of 11 (45.45%)</strong></li>
+            <li><span>Control, Risk &amp; Sustainability Comm.</span><strong>&ge;4 meetings/yr (Chair: L. Vascellari)</strong></li>
+            <li><span>Remuneration &amp; Appointment Comm.</span><strong>&ge;2 meetings/yr (Chair: R. Kunze-Concewitz)</strong></li>
+          </ul>
+        </article>
+
+        <article class="detail-card">
+          <div class="card-tag">Executive Compensation</div>
+          <h3>Four-pillar pay structure with multi-year lock-up</h3>
+          <p>
+            Executive remuneration combines capped base salary growth with performance-contingent short- and long-term equity awards tied to financial KPIs, ESG metrics and mandatory post-vesting share retention.
+          </p>
+          <ul class="metric-list">
+            <li><span>Fixed salary growth cap</span><strong>Max +30% over 4 yrs (ex-inflation)</strong></li>
+            <li><span>Short-Term Incentive (STI)</span><strong>Up to 180% of base amount</strong></li>
+            <li><span>Long-Term Incentive (RSUs + PSUs)</span><strong>Up to 180% &middot; 3-yr vest + 2-yr lock-up</strong></li>
+            <li><span>Last Mile Incentive &amp; governance</span><strong>Up to 15&times; avg pay &middot; Malus &amp; claw-back</strong></li>
+          </ul>
+        </article>
+      </div>
+      <p class="disclaimer">
+        Based on Davide Campari-Milano N.V. corporate governance disclosures, By-Laws, Committee Terms of Reference and corporate presentations.
+      </p>
+    </section>
+
+    <!-- Bottom CTA Banner -->
+    <section class="cta-banner">
+      <div>
+        <div class="eyebrow">Explore the Full Report</div>
+        <h2>Davide Campari-Milano N.V. &mdash; Corporate Governance</h2>
+        <p>
+          Ownership breakdown, Board biographies, committee charters, remuneration policy and bibliography.<br />
+          14 pages &middot; PDF &middot; Italian
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn-white" href="CAMPARI - CORPORATE GOVERNANCE.pdf" download="CAMPARI - CORPORATE GOVERNANCE.pdf">
+          Download report (PDF)
+        </a>
+        <a class="btn-secondary-link" href="CAMPARI - CORPORATE GOVERNANCE.pdf" target="_blank" rel="noopener">
+          Open in browser
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div>
+        <strong>A team project by</strong><br />
+        Marco Aceti, Luca Baioni, Filippo Mapelli, Matteo Mastrangelo, Giulia Moroni and Alberto Paganoni.<br />
+        University of Bergamo.
+      </div>
+      <div class="footer-right">
+        Portfolio of Marco Aceti<br />
+        <a href="https://marcoaceti.github.io/portfolio/">marcoaceti.github.io/portfolio</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
