@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>La casa dei dati — Marco Aceti</title>
+  <title>Marco Aceti — Finance &amp; Data Analysis Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
@@ -17,6 +17,7 @@
       --ink-muted: #5f7475;
       --eyebrow: #1d6365;
       --border: #d8e2e2;
+      --border-hover: #9fb7b8;
       --serif: 'Newsreader', Georgia, serif;
       --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
@@ -41,6 +42,42 @@
       padding: 0 32px;
     }
 
+    /* Top Bar */
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.84rem;
+    }
+
+    .topbar-brand {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .topbar-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .topbar-links a {
+      color: var(--ink-body);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .topbar-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
     .eyebrow {
       font-size: 0.72rem;
       font-weight: 700;
@@ -49,288 +86,160 @@
       color: var(--eyebrow);
     }
 
-    /* Hero */
+    /* Header / Intro */
     .hero {
-      padding: 72px 0 64px;
-      display: grid;
-      grid-template-columns: 1fr 1.08fr;
-      gap: 56px;
-      align-items: center;
+      padding: 68px 0 56px;
+      border-bottom: 1px solid var(--border);
     }
 
     .hero h1 {
       font-family: var(--serif);
-      font-size: clamp(2.6rem, 4.4vw, 3.65rem);
+      font-size: clamp(2.5rem, 4.3vw, 3.55rem);
       font-weight: 400;
       line-height: 1.08;
       letter-spacing: -0.02em;
-      margin: 18px 0 22px;
+      margin: 16px 0 20px;
+      max-width: 780px;
       color: var(--ink);
     }
 
     .hero-subtitle {
       font-size: 1.05rem;
       color: var(--ink-body);
-      max-width: 460px;
-      margin-bottom: 30px;
-      line-height: 1.65;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      background-color: var(--ink);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
-      padding: 15px 24px;
-      border-radius: 8px;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
-    }
-
-    .btn-badge {
-      font-size: 0.78rem;
-      font-weight: 400;
-      color: #b8d0d0;
+      max-width: 660px;
+      line-height: 1.68;
+      margin-bottom: 24px;
     }
 
     .hero-meta {
-      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
       font-size: 0.84rem;
       color: var(--ink-muted);
-      line-height: 1.55;
     }
 
-    .hero-visual {
+    .hero-meta span strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Projects Section */
+    .projects-section {
+      padding: 52px 0 76px;
+    }
+
+    .section-header {
       display: flex;
-      flex-direction: column;
-      align-items: center;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 28px;
     }
 
-    .hero-card {
-      background-color: var(--surface-tint);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      transform: rotate(-1.4deg);
-      box-shadow: 0 14px 34px rgba(14, 58, 59, 0.06);
-      width: 100%;
-    }
-
-    .hero-card img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 6px;
-      background: #ffffff;
-    }
-
-    .hero-caption {
-      margin-top: 14px;
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-      text-align: center;
-    }
-
-    /* KPI Strip */
-    .kpi-strip {
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 34px 0;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .kpi-item {
-      padding: 0 28px;
-      border-right: 1px solid var(--border);
-    }
-
-    .kpi-item:first-child {
-      padding-left: 0;
-    }
-
-    .kpi-item:last-child {
-      border-right: none;
-    }
-
-    .kpi-value {
-      font-size: 1.85rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      line-height: 1.2;
-    }
-
-    .kpi-label {
-      font-size: 0.86rem;
-      color: var(--ink-muted);
-      margin-top: 4px;
-    }
-
-    /* Editorial Section */
-    .project-section {
-      padding: 76px 0 68px;
-      display: grid;
-      grid-template-columns: 0.38fr 0.62fr;
-      gap: 40px;
-      align-items: start;
-    }
-
-    .project-content h2 {
-      font-family: var(--serif);
-      font-size: clamp(2rem, 3.2vw, 2.55rem);
-      font-weight: 400;
-      line-height: 1.15;
-      letter-spacing: -0.015em;
-      margin-bottom: 22px;
-    }
-
-    .project-content p {
-      font-size: 0.98rem;
-      color: var(--ink-body);
-      margin-bottom: 24px;
-      line-height: 1.72;
-    }
-
-    .project-content h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin: 28px 0 10px;
-    }
-
-    /* Process Grid */
-    .process-section {
-      padding: 12px 0 64px;
-    }
-
-    .process-grid {
-      margin-top: 24px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 36px;
-    }
-
-    .step-num {
+    .section-count {
       font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--eyebrow);
-      margin-bottom: 8px;
+      color: var(--ink-muted);
     }
 
-    .step-title {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 8px;
-    }
-
-    .step-desc {
-      font-size: 0.92rem;
-      color: var(--ink-body);
-      line-height: 1.62;
-    }
-
-    /* Visual Findings Grid */
-    .findings-section {
-      padding: 16px 0 68px;
-    }
-
-    .findings-grid {
+    .projects-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 28px;
     }
 
-    .finding-frame {
-      background: var(--surface);
+    .project-card {
+      background-color: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 18px;
+      border-radius: 14px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .finding-frame img {
+    .project-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(14, 58, 59, 0.06);
+    }
+
+    .card-preview {
+      background-color: var(--surface-tint);
+      border-bottom: 1px solid var(--border);
+      aspect-ratio: 16 / 10;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-preview img {
       display: block;
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: contain;
       border-radius: 6px;
     }
 
-    .finding-card h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 6px;
+    .card-body {
+      padding: 26px 28px 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
     }
 
-    .finding-card p {
+    .card-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--eyebrow);
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .card-desc {
       font-size: 0.92rem;
       color: var(--ink-body);
-      line-height: 1.6;
+      line-height: 1.62;
+      margin-bottom: 22px;
+      flex: 1;
     }
 
-    .disclaimer {
-      margin-top: 28px;
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-    }
-
-    /* CTA Banner */
-    .cta-banner {
-      background-color: var(--ink);
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 44px 48px;
+    .card-footer {
+      border-top: 1px solid #edf2f2;
+      padding-top: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 32px;
-      margin-bottom: 56px;
+      gap: 12px;
+      font-size: 0.8rem;
     }
 
-    .cta-banner .eyebrow {
-      color: #8ab8b9;
+    .card-tags {
+      color: var(--ink-muted);
     }
 
-    .cta-banner h2 {
-      font-family: var(--serif);
-      font-size: 2.2rem;
-      font-weight: 400;
-      margin: 10px 0 12px;
-      line-height: 1.15;
-    }
-
-    .cta-banner p {
-      font-size: 0.92rem;
-      color: #cfe0e0;
-      line-height: 1.6;
-    }
-
-    .btn-white {
-      display: inline-block;
-      background-color: #ffffff;
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 0.92rem;
+    .card-cta {
       font-weight: 600;
-      padding: 15px 28px;
-      border-radius: 8px;
+      color: var(--ink);
       white-space: nowrap;
-      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
-    .btn-white:hover {
-      opacity: 0.94;
-      transform: translateY(-1px);
+    .project-card:hover .card-cta {
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     /* Footer */
@@ -361,36 +270,11 @@
       text-underline-offset: 3px;
     }
 
-    @media (max-width: 880px) {
-      .hero,
-      .project-section,
-      .findings-grid {
+    @media (max-width: 860px) {
+      .projects-grid {
         grid-template-columns: 1fr;
       }
 
-      .hero-card {
-        transform: none;
-      }
-
-      .kpi-strip,
-      .process-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-
-      .kpi-item {
-        padding: 0;
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-        padding-bottom: 20px;
-      }
-
-      .kpi-item:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
-      }
-
-      .cta-banner,
       footer {
         flex-direction: column;
         align-items: flex-start;
@@ -404,133 +288,136 @@
 </head>
 <body>
   <div class="container">
+    <!-- Top Bar -->
+    <nav class="topbar" aria-label="Primary navigation">
+      <a class="topbar-brand" href="./">Marco Aceti &middot; Portfolio</a>
+      <div class="topbar-links">
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/marcoaceti" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
+
     <!-- Hero -->
     <header class="hero">
-      <div>
-        <div class="eyebrow">Selected Project &middot; June 2026</div>
-        <h1>Analysing Bergamo&rsquo;s housing market and urban accessibility.</h1>
-        <p class="hero-subtitle">
-          Exploring how residential property prices relate to Airbnb density and urban transit infrastructure &mdash; from web scraping to spatial maps and regression insights.
-        </p>
-        <a class="btn-primary" href="DADS - La casa dei dati.pdf" target="_blank" rel="noopener">
-          <span>View full presentation</span>
-          <span class="btn-badge">PDF &middot; Italian</span>
-        </a>
-        <div class="hero-meta">
-          DADS &middot; University of Bergamo<br />
-          Team project in collaboration with Excellera Intelligence
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="hero-card">
-          <img src="slide-08.png" alt="Dual interactive maps of 1,511 property listings in Bergamo built in R and Python" />
-        </div>
-        <div class="hero-caption">Mapping the market &middot; Original project slide 8</div>
+      <div class="eyebrow">Corporate Finance &middot; Risk &amp; Data Analysis</div>
+      <h1>Quantitative financial analysis, valuation, and strategic research.</h1>
+      <p class="hero-subtitle">
+        Selected analytical and corporate finance projects developed at the University of Bergamo across corporate valuation, crisis restructuring, corporate governance, early-stage venture evaluation, and spatial econometrics.
+      </p>
+      <div class="hero-meta">
+        <span><strong>Marco Aceti</strong></span>
+        <span>MSc in Management, Innovation and Finance &middot; University of Bergamo</span>
+        <span>R &middot; Python &middot; SQL &middot; Financial Modelling</span>
       </div>
     </header>
 
-    <!-- KPI Strip -->
-    <section class="kpi-strip" aria-label="Project highlights">
-      <div class="kpi-item">
-        <div class="kpi-value">1,511</div>
-        <div class="kpi-label">property listings analysed</div>
+    <!-- Projects Grid -->
+    <main id="projects" class="projects-section">
+      <div class="section-header">
+        <div class="eyebrow">Selected Projects</div>
+        <div class="section-count">5 case studies</div>
       </div>
-      <div class="kpi-item">
-        <div class="kpi-value">4</div>
-        <div class="kpi-label">team members</div>
-      </div>
-      <div class="kpi-item">
-        <div class="kpi-value">R + Python</div>
-        <div class="kpi-label">data engineering, mapping &amp; regression</div>
-      </div>
-    </section>
 
-    <!-- Project Overview & Contribution -->
-    <section class="project-section">
-      <div class="eyebrow">The Project</div>
-      <div class="project-content">
-        <h2>Turning a market question into a data project.</h2>
-        <p>
-          &ldquo;La casa dei dati&rdquo; was our capstone project for the DADS postgraduate programme in Data Analysis for Strategic Decisions. We combined residential property listings with Airbnb data and urban mobility layers &mdash; public transport stops, cycle paths and restricted traffic zones &mdash; to investigate spatial price patterns in Bergamo&rsquo;s housing market.
-        </p>
-        <h3>My contribution</h3>
-        <p>
-          Within our four-person team, I coordinated the workflow and contributed across data collection, cleaning and source integration in R and Python, interactive geospatial mapping, and statistical and regression analysis. Together, we evaluated the empirical evidence and structured a cohesive final presentation.
-        </p>
-      </div>
-    </section>
-
-    <!-- Workflow Process -->
-    <section class="process-section">
-      <div class="eyebrow">From Data to Insight</div>
-      <div class="process-grid">
-        <div>
-          <div class="step-num">01</div>
-          <div class="step-title">Collect &amp; prepare</div>
-          <p class="step-desc">Scrape residential listings, standardise fields and integrate complementary open datasets.</p>
-        </div>
-        <div>
-          <div class="step-num">02</div>
-          <div class="step-title">Analyse &amp; map</div>
-          <p class="step-desc">Build interactive spatial maps and test relationships with Airbnb density and transit access.</p>
-        </div>
-        <div>
-          <div class="step-num">03</div>
-          <div class="step-title">Explain the findings</div>
-          <p class="step-desc">Synthesise statistical diagnostics and regression models into a clear team presentation.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Visual Findings -->
-    <section class="findings-section">
-      <div class="findings-grid">
-        <article class="finding-card">
-          <div class="finding-frame">
-            <img src="slide-22.png" alt="Log-linear regression decomposition of Airbnb density and centrality effects on property price per square metre" />
+      <div class="projects-grid">
+        <!-- Project 1: DADS Bergamo -->
+        <a class="project-card" href="dads-bergamo/">
+          <div class="card-preview">
+            <img src="dads-bergamo/slide-08.png" alt="Spatial map and regression analysis of Bergamo's housing market" />
           </div>
-          <h3>Airbnb density and net price effects</h3>
-          <p>Controlling for centrality and property features isolates a +0.91% net price per square metre effect per nearby Airbnb within 100 metres.</p>
-        </article>
-
-        <article class="finding-card">
-          <div class="finding-frame">
-            <img src="slide-25.png" alt="Spearman correlation matrix and LOESS curve comparing price per square metre and distance to public transit" />
+          <div class="card-body">
+            <div class="card-eyebrow">Data Analysis &amp; Econometrics &middot; June 2026</div>
+            <h2 class="card-title">Bergamo Housing Market &amp; Urban Accessibility</h2>
+            <p class="card-desc">
+              Web scraping, data cleaning, and regression modelling (R, Python) integrating 1,511 property listings, Inside Airbnb data, and urban transit indicators to quantify spatial drivers of residential prices in Bergamo.
+            </p>
+            <div class="card-footer">
+              <span class="card-tags">R &middot; Python &middot; Spatial Regression</span>
+              <span class="card-cta">View project &rarr;</span>
+            </div>
           </div>
-          <h3>Urban accessibility</h3>
-          <p>Properties closer to public transport stops and within ZTL boundaries tended to show higher prices per square metre in the analysed data.</p>
-        </article>
-      </div>
-      <p class="disclaimer">
-        These are exploratory and observational associations, not evidence of causation. Images are static excerpts from the team&rsquo;s original presentation.
-      </p>
-    </section>
+        </a>
 
-    <!-- Bottom CTA Banner -->
-    <section class="cta-banner">
-      <div>
-        <div class="eyebrow">Explore the Full Project</div>
-        <h2>La casa dei dati</h2>
-        <p>
-          Methods, visualisations, findings and team credits.<br />
-          29 slides &middot; Italian &middot; Presented 19 June 2026
-        </p>
+        <!-- Project 2: Italgraf Restructuring -->
+        <a class="project-card" href="italgraf-restructuring/">
+          <div class="card-preview">
+            <img src="italgraf-restructuring/slide-04.png" alt="Altman Z'-Score and financial distress analysis for Italgraf S.r.l." />
+          </div>
+          <div class="card-body">
+            <div class="card-eyebrow">Corporate Risk &amp; Crisis Management &middot; 2026</div>
+            <h2 class="card-title">Italgraf S.r.l. &mdash; Crisis &amp; Restructuring Plan</h2>
+            <p class="card-desc">
+              Financial distress diagnostics (Altman Z&prime;-Score &minus;1.20), art. 2086 c.c. organisational adequacy review, 2023&ndash;2026 treasury modelling, and four-scenario creditor recovery stress testing under Italy&rsquo;s Crisis Code (CCII).
+            </p>
+            <div class="card-footer">
+              <span class="card-tags">Altman Z&prime;-Score &middot; CCII &middot; Stress Test</span>
+              <span class="card-cta">View project &rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Project 3: Pagani Valuation -->
+        <a class="project-card" href="pagani-valuation%202/">
+          <div class="card-preview">
+            <img src="pagani-valuation%202/slide-03.png" alt="Historical FCFO and FCFE cash flow schedule for Pagani Automobili S.p.A." />
+          </div>
+          <div class="card-body">
+            <div class="card-eyebrow">Corporate Finance &middot; April 2025</div>
+            <h2 class="card-title">Pagani Automobili S.p.A. &mdash; Corporate Valuation</h2>
+            <p class="card-desc">
+              Historical FCFO/FCFE cash flow normalisation (2019&ndash;2023), CAPM and synthetic-rating WACC estimation (9.21%), Discounted Cash Flow modelling, and trading multiples benchmarking across ten automotive and luxury peers.
+            </p>
+            <div class="card-footer">
+              <span class="card-tags">DCF (FCFO/FCFE) &middot; WACC &middot; Multiples</span>
+              <span class="card-cta">View project &rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Project 4: Campari Corporate Governance -->
+        <a class="project-card" href="campari-governance/">
+          <div class="card-preview">
+            <img src="campari-governance/campari-cover.png" alt="Cover of the Davide Campari-Milano N.V. Corporate Governance report" />
+          </div>
+          <div class="card-body">
+            <div class="card-eyebrow">Corporate Governance &middot; 2025</div>
+            <h2 class="card-title">Davide Campari-Milano N.V. &mdash; Corporate Governance</h2>
+            <p class="card-desc">
+              In-depth governance analysis of Davide Campari-Milano N.V., examining LAGFIN S.C.A.&rsquo;s 82.6% loyalty-share voting control, Board independence (45.45%), permanent oversight committees, and ESG-linked executive remuneration.
+            </p>
+            <div class="card-footer">
+              <span class="card-tags">Ownership &amp; SVS &middot; Board &middot; Executive Pay</span>
+              <span class="card-cta">View project &rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Project 5: Startup Valuation -->
+        <a class="project-card" href="startup-valuation/">
+          <div class="card-preview">
+            <img src="startup-valuation/startup-thumbnail.png" alt="Pre-money valuation summary across Sunspeker, Parco Solare Augusta, and Affittochiaro.it" />
+          </div>
+          <div class="card-body">
+            <div class="card-eyebrow">Venture Valuation &middot; 2025</div>
+            <h2 class="card-title">Early-Stage Startup Valuation (VC &amp; Berkus Methods)</h2>
+            <p class="card-desc">
+              Qualitative due diligence and pre-money valuation of three Italian startups&mdash;Sunspeker, Parco Solare Augusta, and Affittochiaro.it&mdash;combining comparable EV/EBITDA exit discounting (VC Method) and five-factor Berkus risk scoring.
+            </p>
+            <div class="card-footer">
+              <span class="card-tags">VC Method &middot; Berkus &middot; Due Diligence</span>
+              <span class="card-cta">View project &rarr;</span>
+            </div>
+          </div>
+        </a>
       </div>
-      <a class="btn-white" href="DADS - La casa dei dati.pdf" target="_blank" rel="noopener">
-        Open presentation
-      </a>
-    </section>
+    </main>
 
     <!-- Footer -->
     <footer>
       <div>
-        <strong>A team project by</strong><br />
-        Marco Aceti, Iacopo Cavalleri, Nicol&ograve; Conte and Alessio Maver.<br />
-        In collaboration with Excellera Intelligence.
+        <strong>Marco Aceti</strong><br />
+        Corporate Finance, Risk Management &amp; Data Analysis &middot; University of Bergamo.
       </div>
       <div class="footer-right">
-        Portfolio of Marco Aceti<br />
         <a href="https://marcoaceti.github.io/portfolio/">marcoaceti.github.io/portfolio</a>
       </div>
     </footer>
